@@ -3,6 +3,7 @@
 set -euo pipefail
 
 echo "🚀 Setting up development environment..."
+echo ""
 
 echo -n "🔧 Configuring VSCode settings..."
 
@@ -17,3 +18,9 @@ cat <<EOF > .vscode/settings.json
 EOF
 
 echo -e "\r✅ VSCode settings configured.   "
+echo ""
+
+./scripts/setup-precommit.sh
+echo ""
+
+echo "🎉 Development environment setup complete!"
