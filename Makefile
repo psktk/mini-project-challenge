@@ -44,20 +44,31 @@ clean:
 .PHONY: docker-build
 docker-build:
 	@echo "Building Docker images..."
-	@echo "TODO: fix me -- add docker build backend image name teamXYZ-backend"
-	@echo "TODO: fix me -- add docker build frontend image name teamXYZ-frontend"
+	@docker build -t team049-backend ./backend
+	@docker build -t team049-frontend ./frontend
+	@echo "Docker images built successfully!"
 
 # Deploy to Kubernetes
 .PHONY: k8s-deploy
 k8s-deploy:
 	@echo "Deploying to Kubernetes..."
-	@echo "TODO: fix me - add kubectl apply here from deploy/ folder"
+	@kubectl apply -f deploy/backend-deployment.yaml
+	@kubectl apply -f deploy/backend-service.yaml
+	@kubectl apply -f deploy/frontend-deployment.yaml
+	@kubectl apply -f deploy/frontend-service.yaml
+	@echo "Deployment complete! Services will be available at:"
+	@echo "  Frontend: http://localhost:30080"
+	@echo "  Backend: http://localhost:30090"
 
 # Clean Kubernetes resources
 .PHONY: k8s-clean
 k8s-clean:
 	@echo "Cleaning Kubernetes resources..."
-	@echo "TODO: fix me -- add kubectl delete to clean resource here"
+	@kubectl delete -f deploy/frontend-deployment.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/frontend-service.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/backend-deployment.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/backend-service.yaml --ignore-not-found=true
+	@echo "Kubernetes resources cleaned!"
 
 # Backend commands
 .PHONY: bed-test-cov

@@ -13,6 +13,7 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  withCredentials: false,
 })
 
 // Export the configured axios instance for other API calls
