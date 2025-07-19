@@ -1,4 +1,4 @@
-import { healthCheck } from '@/lib/api'
+import { healthCheck } from '@/lib/health'
 import { useState } from 'react'
 
 export default function HealthChecker() {
