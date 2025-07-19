@@ -8,6 +8,10 @@ mkdir -p .vscode
 
 cat <<EOF > .vscode/settings.json
 {
+  "go.coverOnSave": true,
+  "go.coverageDecorator": {
+    "type": "gutter"
+  },
   "gopls": {
     "formatting.local": "gitdev.devops.krungthai.com/mini-project-challenge/team049"
   },
@@ -16,6 +20,10 @@ cat <<EOF > .vscode/settings.json
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit",
     "source.organizeImports": "explicit"
+  },
+  "[go]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "golang.go"
   },
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
