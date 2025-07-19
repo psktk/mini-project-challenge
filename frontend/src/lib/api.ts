@@ -1,11 +1,14 @@
 import axios from 'axios'
 
-// Configure base URL for API calls
-const API_BASE_URL = 'http://localhost:8080'
+const getApiBaseUrl = () => {
+  const baseUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost'
+  const port = process.env.NEXT_PUBLIC_BACKEND_PORT || '8080'
+  return `${baseUrl}:${port}`
+}
 
 // Create axios instance with base configuration
 const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: getApiBaseUrl(),
   timeout: 5000, // 5 second timeout
   headers: {
     'Content-Type': 'application/json',

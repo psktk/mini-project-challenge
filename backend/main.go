@@ -16,11 +16,15 @@ import (
 	"gitdev.devops.krungthai.com/mini-project-challenge/team049/app"
 )
 
+var (
+	port = os.Getenv("PORT")
+)
+
 func main() {
 	router := setupRouter()
 
 	srv := &http.Server{
-		Addr:    ":8080",
+		Addr:    ":" + port,
 		Handler: router,
 	}
 
@@ -63,7 +67,7 @@ func setupGracefulShutdown(srv *http.Server) {
 }
 
 func startServer(srv *http.Server) {
-	slog.Info("Server starting on port 8080...")
+	slog.Info("Server starting on port " + port + "...")
 	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		slog.Info(fmt.Sprintf("Error starting server: %v", err))
 	}

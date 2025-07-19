@@ -20,7 +20,11 @@ start:
 .PHONY: start-local
 start-local:
 	@echo "Starting local development..."
-	@echo "TODO: fix me - you can docker-compose up here"
+	@echo "Starting backend and frontend (use Ctrl+C to stop)..."
+	@trap 'kill %1 %2 2>/dev/null; exit' INT; \
+	(cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && go run .) & \
+	(cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm run dev) & \
+	wait
 
 # Build all components
 .PHONY: build
