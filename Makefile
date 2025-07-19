@@ -5,6 +5,9 @@ help:
 	@echo "ArisePreQ Loan Pre-Qualification System"
 	@echo "Available commands:"
 	@grep -E '^.PHONY:\s+[^#]*(##.*)?' $(MAKEFILE_LIST) | sort | cut -d ':' -f 2 | awk 'BEGIN {FS = "#"}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
+.PHONY: setup
+setup:
+	@scripts/setup.sh
 
 
 # Start the complete system
