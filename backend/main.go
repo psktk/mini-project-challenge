@@ -11,6 +11,8 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+
+	"gitdev.devops.krungthai.com/mini-project-challenge/team049/app"
 )
 
 func main() {
@@ -29,9 +31,9 @@ func main() {
 func setupRouter() *gin.Engine {
 	router := gin.Default()
 
-	router.GET("/health", func(c *gin.Context) {
-		c.String(http.StatusOK, "ok")
-	})
+	h := app.NewHandler()
+
+	router.GET("/health", h.HealthCheck)
 
 	return router
 }
