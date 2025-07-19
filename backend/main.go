@@ -37,8 +37,7 @@ func setupRouter() *gin.Engine {
 	router := gin.Default()
 
 	config := cors.DefaultConfig()
-	// config.AllowOrigins = []string{"http://localhost:3000"} // Allow frontend origin
-	config.AllowAllOrigins = true // Allow all origins for development
+	config.AllowOrigins = []string{os.Getenv("PUBLIC_FRONTEND_URL") + ":" + os.Getenv("PUBLIC_FRONTEND_PORT")} // Allow frontend origin
 	config.AllowMethods = []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"}
 	config.AllowHeaders = []string{"Origin", "Content-Type", "Accept", "Authorization"}
 	router.Use(cors.New(config))
