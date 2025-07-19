@@ -1,0 +1,27 @@
+repos:
+  # Custom unit test hook
+  - repo: local
+    hooks:
+      - id: go-unit-tests
+        name: Go Unit Tests
+        entry: ./scripts/run-backend-tests.sh
+        language: script
+        pass_filenames: false
+        files: '\.go$'
+        description: Run all Go unit tests
+
+  # General hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        name: Trim Trailing Whitespace
+      - id: end-of-file-fixer
+        name: Fix End of Files
+      - id: check-yaml
+        name: Check YAML
+      - id: check-added-large-files
+        name: Check for Large Files
+        args: ["--maxkb=1000"]
+      - id: check-merge-conflict
+        name: Check for Merge Conflicts
