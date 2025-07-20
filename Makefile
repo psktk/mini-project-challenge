@@ -74,26 +74,28 @@ k8s-clean:
 .PHONY: bed-test-cov
 bed-test-cov:
 	@echo "Running backend coverage tests..."
-	@cd backend && echo "TODO: fix me"
+	@cd backend && go test -v -cover -coverprofile=coverage.out ./...
+	@cd backend && go tool cover -html=coverage.out -o coverage.html
+	@echo "Coverage report generated: backend/coverage.html"
 
 # Run backend tests
 .PHONY: bed-test
 bed-test:
 	@echo "Running backend tests..."
-	@cd backend && echo "TODO: fix me"
+	@cd backend && go test -v ./...
 
 
 # Frontend commands
 .PHONY: fed-test-cov
 fed-test-cov:
 	@echo "Running frontend coverage tests..."
-	@cd frontend && echo "TODO: fix me"
+	@cd frontend && npm run test:coverage
 
 # Run frontend tests
 .PHONY: fed-test
 fed-test:
 	@echo "Running frontend tests..."
-	@cd frontend && echo "TODO: fix me"
+	@cd frontend && npm run test -- --passWithNoTests --watchAll=false
 
 # Run e2e
 .PHONY: e2e
