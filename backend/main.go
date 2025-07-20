@@ -14,6 +14,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"gitdev.devops.krungthai.com/mini-project-challenge/team049/app"
+	"gitdev.devops.krungthai.com/mini-project-challenge/team049/app/loan"
 )
 
 var (
@@ -45,6 +46,13 @@ func setupRouter() *gin.Engine {
 	h := app.NewHandler()
 
 	router.GET("/health", h.HealthCheck)
+
+	// API v1 routes
+	v1 := router.Group("/api/v1")
+	{
+		h := loan.NewHandler()
+		v1.POST("/loans", h.CreateLoan)
+	}
 
 	return router
 }
