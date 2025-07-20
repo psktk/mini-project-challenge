@@ -1,5 +1,6 @@
 import { BaseInputProps, baseInputClasses, getErrorClasses } from './base'
 import ErrorMessage from './ErrorMessage'
+import HelperText from './HelperText'
 
 interface InputTelProps extends BaseInputProps {
   value: string
@@ -31,7 +32,7 @@ export default function InputTel({
         placeholder={placeholder}
       />
       <ErrorMessage error={error} />
-      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
+      <HelperText text={helperText} />
     </div>
   )
 }
