@@ -1,4 +1,4 @@
-import { validateFullName, validateLoanAmount, validateMonthlyIncome } from './validation'
+import { validateFullName, validateLoanAmount, validateLoanPurpose, validateMonthlyIncome } from './validation'
 
 describe('validateFullName', () => {
   it('returns undefined for valid names', () => {
@@ -62,5 +62,26 @@ describe('validateLoanAmount', () => {
   it('returns error for amounts that are too large', () => {
     const result = validateLoanAmount(6000000)
     expect(result).toBe('Loan amount must be less than or equal to 5,000,000')
+  })
+})
+
+describe('validateLoanPurpose', () => {
+  it('returns undefined for valid loan purposes', () => {
+    expect(validateLoanPurpose('education')).toBeUndefined()
+    expect(validateLoanPurpose('home')).toBeUndefined()
+    expect(validateLoanPurpose('car')).toBeUndefined()
+    expect(validateLoanPurpose('business')).toBeUndefined()
+    expect(validateLoanPurpose('personal')).toBeUndefined()
+  })
+
+  it('returns error for empty or whitespace-only purpose', () => {
+    expect(validateLoanPurpose('')).toBe('Loan purpose is required')
+    expect(validateLoanPurpose('   ')).toBe('Loan purpose is required')
+  })
+
+  it('returns error for invalid loan purpose', () => {
+    expect(validateLoanPurpose('invalid')).toBe('Please select a valid loan purpose')
+    expect(validateLoanPurpose('vacation')).toBe('Please select a valid loan purpose')
+    expect(validateLoanPurpose('shopping')).toBe('Please select a valid loan purpose')
   })
 })
