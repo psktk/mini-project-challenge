@@ -1,4 +1,4 @@
-import { validateFullName, validateMonthlyIncome } from './validation'
+import { validateFullName, validateLoanAmount, validateMonthlyIncome } from './validation'
 
 describe('validateFullName', () => {
   it('returns undefined for valid names', () => {
@@ -39,5 +39,28 @@ describe('validateMonthlyIncome', () => {
 
   it('returns error for income that is too high', () => {
     expect(validateMonthlyIncome(5000001)).toBe('Monthly income must be less than or equal to 5,000,000')
+  })
+})
+
+describe('validateLoanAmount', () => {
+  it('returns undefined for valid loan amounts', () => {
+    expect(validateLoanAmount(50000)).toBeUndefined()
+    expect(validateLoanAmount(1000)).toBeUndefined() // minimum amount
+    expect(validateLoanAmount(5000000)).toBeUndefined() // maximum amount
+  })
+
+  it('returns error for invalid or missing amounts', () => {
+    expect(validateLoanAmount(0)).toBe('Loan amount is required')
+    expect(validateLoanAmount(-1000)).toBe('Loan amount is required')
+  })
+
+  it('returns error for amounts that are too small', () => {
+    const result = validateLoanAmount(500)
+    expect(result).toBe('Loan amount must be at least 1,000')
+  })
+
+  it('returns error for amounts that are too large', () => {
+    const result = validateLoanAmount(6000000)
+    expect(result).toBe('Loan amount must be less than or equal to 5,000,000')
   })
 })
