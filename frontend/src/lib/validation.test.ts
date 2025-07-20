@@ -4,6 +4,7 @@ import {
   validateLoanAmount,
   validateLoanPurpose,
   validateMonthlyIncome,
+  validatePhoneNumber,
 } from './validation'
 
 describe('validateFullName', () => {
@@ -101,5 +102,33 @@ describe('validateAge', () => {
   it('returns error for invalid or missing age', () => {
     expect(validateAge(0)).toBe('Age is required')
     expect(validateAge(-1)).toBe('Age is required')
+  })
+})
+
+describe('validatePhoneNumber', () => {
+  it('returns undefined for valid phone numbers', () => {
+    expect(validatePhoneNumber('1234567890')).toBeUndefined()
+    expect(validatePhoneNumber('0987654321')).toBeUndefined()
+    expect(validatePhoneNumber('1111111111')).toBeUndefined()
+  })
+
+  it('returns error for empty phone number', () => {
+    expect(validatePhoneNumber('')).toBe('Phone number is required')
+  })
+
+  it('returns error for phone numbers with wrong length', () => {
+    expect(validatePhoneNumber('123456789')).toBe('Phone number must be exactly 10 digits') // too short
+    expect(validatePhoneNumber('12345678901')).toBe('Phone number must be exactly 10 digits') // too long
+  })
+
+  it('returns error for phone numbers with any non-digit characters', () => {
+    expect(validatePhoneNumber('   ')).toBe('Phone number must be exactly 10 digits') // whitespace only
+    expect(validatePhoneNumber(' 1234567890')).toBe('Phone number must be exactly 10 digits') // leading space
+    expect(validatePhoneNumber('1234567890 ')).toBe('Phone number must be exactly 10 digits') // trailing space
+    expect(validatePhoneNumber('123-456-7890')).toBe('Phone number must be exactly 10 digits') // with dashes
+    expect(validatePhoneNumber('(123) 456-7890')).toBe('Phone number must be exactly 10 digits') // with parentheses
+    expect(validatePhoneNumber('123 456 7890')).toBe('Phone number must be exactly 10 digits') // with spaces
+    expect(validatePhoneNumber('123456789a')).toBe('Phone number must be exactly 10 digits') // with letter
+    expect(validatePhoneNumber('abcdefghij')).toBe('Phone number must be exactly 10 digits') // all letters
   })
 })

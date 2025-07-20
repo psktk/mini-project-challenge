@@ -59,14 +59,10 @@ export const validateAge = (age: number): string | undefined => {
 }
 
 export const validatePhoneNumber = (phone: string): string | undefined => {
-  const PHONE_LENGTH = 10
-
-  if (!phone.trim()) return 'Phone number is required'
-  // Remove any spaces, dashes, or parentheses for validation
-  const cleanPhone = phone.replace(/[\s\-\(\)]/g, '')
-  // Check if it's exactly 10 digits
-  if (!/^\d{10}$/.test(cleanPhone)) {
-    return `Phone number must be exactly ${PHONE_LENGTH} digits`
+  if (!phone) return 'Phone number is required'
+  // Check if it's exactly 10 digits (only numbers 0-9, no spaces or other characters)
+  if (!/^\d{10}$/.test(phone)) {
+    return `Phone number must be exactly 10 digits`
   }
   return undefined
 }
