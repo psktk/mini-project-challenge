@@ -1,5 +1,6 @@
 import {
   validateAge,
+  validateEmail,
   validateFullName,
   validateLoanAmount,
   validateLoanPurpose,
@@ -130,5 +131,29 @@ describe('validatePhoneNumber', () => {
     expect(validatePhoneNumber('123 456 7890')).toBe('Phone number must be exactly 10 digits') // with spaces
     expect(validatePhoneNumber('123456789a')).toBe('Phone number must be exactly 10 digits') // with letter
     expect(validatePhoneNumber('abcdefghij')).toBe('Phone number must be exactly 10 digits') // all letters
+  })
+})
+
+describe('validateEmail', () => {
+  it('returns undefined for valid email addresses', () => {
+    expect(validateEmail('user@example.com')).toBeUndefined()
+    expect(validateEmail('test.email@domain.co.uk')).toBeUndefined()
+    expect(validateEmail('user123@test-domain.org')).toBeUndefined()
+    expect(validateEmail('a@b.co')).toBeUndefined() // minimal valid email
+  })
+
+  it('returns error for empty or whitespace-only email', () => {
+    expect(validateEmail('')).toBe('Email is required')
+    expect(validateEmail('   ')).toBe('Email is required')
+  })
+
+  it('returns error for invalid email formats', () => {
+    expect(validateEmail('invalid')).toBe('Please enter a valid email address')
+    expect(validateEmail('@domain.com')).toBe('Please enter a valid email address') // missing username
+    expect(validateEmail('user@')).toBe('Please enter a valid email address') // missing domain
+    expect(validateEmail('user@domain')).toBe('Please enter a valid email address') // missing TLD
+    expect(validateEmail('user.domain.com')).toBe('Please enter a valid email address') // missing @
+    expect(validateEmail('user@domain.')).toBe('Please enter a valid email address') // empty TLD
+    expect(validateEmail('user name@domain.com')).toBe('Please enter a valid email address') // space in username
   })
 })
