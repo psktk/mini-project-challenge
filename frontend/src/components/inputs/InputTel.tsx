@@ -1,20 +1,9 @@
-interface BaseInputProps {
-  id: string
-  label: string
-  placeholder: string
-  error?: string
-  required?: boolean
-  helperText?: string
-}
+import { BaseInputProps, baseInputClasses, getErrorClasses } from './base'
 
 interface InputTelProps extends BaseInputProps {
   value: string
   onChange: (value: string) => void
 }
-
-// Base styling constants
-const baseInputClasses =
-  'w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none'
 
 export default function InputTel({
   id,
@@ -26,8 +15,6 @@ export default function InputTel({
   required = false,
   helperText,
 }: InputTelProps) {
-  const errorClasses = error ? 'border-red-500' : 'border-gray-300'
-
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">
@@ -38,7 +25,7 @@ export default function InputTel({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`${baseInputClasses} ${errorClasses}`}
+        className={`${baseInputClasses} ${getErrorClasses(error)}`}
         placeholder={placeholder}
       />
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
