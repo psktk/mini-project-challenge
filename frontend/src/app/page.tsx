@@ -1,13 +1,18 @@
 'use client'
 
 import HealthChecker from '@/components/HealthChecker'
+import LoanApplicationForm from '@/components/LoanApplicationForm'
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-8 text-4xl font-bold text-gray-800">Hello, world!</h1>
-        <HealthChecker />
+    <div className="min-h-screen bg-gray-100 py-8">
+      <div className="container mx-auto px-4">
+        <LoanApplicationForm />
+
+        {/* Health Checker - moved to bottom for development/testing */}
+        <div className="mt-12 flex justify-center">
+          <HealthChecker />
+        </div>
       </div>
     </div>
   )
