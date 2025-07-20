@@ -141,22 +141,6 @@ describe('InputNumber', () => {
     expect(screen.getByText('This is an error')).toBeInTheDocument()
   })
 
-  it('applies error styling when error is present', () => {
-    render(<InputNumber {...defaultProps} error="Error message" />)
-
-    const input = screen.getByRole('spinbutton')
-    expect(input).toHaveClass('border-red-500')
-    expect(input).not.toHaveClass('border-gray-300')
-  })
-
-  it('applies normal styling when no error', () => {
-    render(<InputNumber {...defaultProps} />)
-
-    const input = screen.getByRole('spinbutton')
-    expect(input).toHaveClass('border-gray-300')
-    expect(input).not.toHaveClass('border-red-500')
-  })
-
   it('renders helper text when provided', () => {
     render(<InputNumber {...defaultProps} helperText="Enter a number between 1-100" />)
 

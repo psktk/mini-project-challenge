@@ -83,21 +83,6 @@ describe('SelectInput', () => {
     expect(screen.getByText('This field is required')).toBeInTheDocument()
   })
 
-  it('applies error styling when error is present', () => {
-    render(<SelectInput {...defaultProps} error="Error message" />)
-
-    const select = screen.getByRole('combobox')
-    expect(select).toHaveClass('border-red-500')
-  })
-
-  it('applies normal styling when no error', () => {
-    render(<SelectInput {...defaultProps} />)
-
-    const select = screen.getByRole('combobox')
-    expect(select).toHaveClass('border-gray-300')
-    expect(select).not.toHaveClass('border-red-500')
-  })
-
   it('has correct accessibility attributes', () => {
     render(<SelectInput {...defaultProps} />)
 

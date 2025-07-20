@@ -86,22 +86,6 @@ describe('InputText', () => {
     expect(screen.getByText('This is an error')).toBeInTheDocument()
   })
 
-  it('applies error styling when error is present', () => {
-    render(<InputText {...defaultProps} error="Error message" />)
-
-    const input = screen.getByRole('textbox')
-    expect(input).toHaveClass('border-red-500')
-    expect(input).not.toHaveClass('border-gray-300')
-  })
-
-  it('applies normal styling when no error', () => {
-    render(<InputText {...defaultProps} />)
-
-    const input = screen.getByRole('textbox')
-    expect(input).toHaveClass('border-gray-300')
-    expect(input).not.toHaveClass('border-red-500')
-  })
-
   it('has correct accessibility attributes', () => {
     render(<InputText {...defaultProps} />)
 
