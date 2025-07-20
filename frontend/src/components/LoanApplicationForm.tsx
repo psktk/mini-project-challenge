@@ -1,7 +1,7 @@
 'use client'
 
+import { createLoanApplication } from '@/lib/api/loans'
 import { formatCurrency } from '@/lib/format'
-import { createLoanApplication } from '@/lib/loanApi'
 import {
   LOAN_PURPOSES,
   validateAge,

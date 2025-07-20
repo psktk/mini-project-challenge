@@ -1,5 +1,5 @@
 import axios from 'axios'
-import apiClient from './api'
+import apiClient from './api/client'
 
 // Health check API function
 export const healthCheck = async (): Promise<string> => {
