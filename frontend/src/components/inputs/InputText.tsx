@@ -13,7 +13,6 @@ export default function InputText({
   error,
   onChange,
   required = false,
-  helperText,
 }: InputTextProps) {
   return (
     <div>
@@ -29,7 +28,6 @@ export default function InputText({
         placeholder={placeholder}
       />
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
-      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
     </div>
   )
 }

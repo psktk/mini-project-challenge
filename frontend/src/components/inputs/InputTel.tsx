@@ -3,6 +3,7 @@ import { BaseInputProps, baseInputClasses, getErrorClasses } from './base'
 interface InputTelProps extends BaseInputProps {
   value: string
   onChange: (value: string) => void
+  helperText?: string
 }
 
 export default function InputTel({

@@ -5,6 +5,7 @@ interface InputNumberProps extends BaseInputProps {
   onChange: (value: number) => void
   min?: string
   max?: string
+  helperText?: string
 }
 
 export default function InputNumber({

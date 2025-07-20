@@ -13,7 +13,6 @@ export default function InputEmail({
   error,
   onChange,
   required = false,
-  helperText,
 }: InputEmailProps) {
   return (
     <div>
@@ -29,7 +28,6 @@ export default function InputEmail({
         placeholder={placeholder}
       />
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
-      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
     </div>
   )
 }

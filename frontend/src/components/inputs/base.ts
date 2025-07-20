@@ -5,7 +5,6 @@ export interface BaseInputProps {
   placeholder: string
   error?: string
   required?: boolean
-  helperText?: string
 }
 
 // Base styling constants
