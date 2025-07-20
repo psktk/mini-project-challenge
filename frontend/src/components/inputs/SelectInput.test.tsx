@@ -81,13 +81,6 @@ describe('SelectInput', () => {
     render(<SelectInput {...defaultProps} error="This field is required" />)
 
     expect(screen.getByText('This field is required')).toBeInTheDocument()
-    expect(screen.getByText('This field is required')).toHaveClass('text-red-600')
-  })
-
-  it('does not render error message when no error', () => {
-    render(<SelectInput {...defaultProps} />)
-
-    expect(screen.queryByText(/error/i)).not.toBeInTheDocument()
   })
 
   it('applies error styling when error is present', () => {

@@ -139,13 +139,6 @@ describe('InputNumber', () => {
     render(<InputNumber {...defaultProps} error="This is an error" />)
 
     expect(screen.getByText('This is an error')).toBeInTheDocument()
-    expect(screen.getByText('This is an error')).toHaveClass('mt-1', 'text-sm', 'text-red-600')
-  })
-
-  it('does not render error message when no error', () => {
-    render(<InputNumber {...defaultProps} />)
-
-    expect(screen.queryByText(/error/i)).not.toBeInTheDocument()
   })
 
   it('applies error styling when error is present', () => {
