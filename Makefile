@@ -23,6 +23,7 @@ start-local:
 	@echo "Starting backend and frontend (use Ctrl+C to stop)..."
 	@trap 'kill %1 %2 2>/dev/null; exit' INT; \
 	(cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && go run .) & \
+	sleep 3 && \
 	(cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm run dev) & \
 	wait
 
