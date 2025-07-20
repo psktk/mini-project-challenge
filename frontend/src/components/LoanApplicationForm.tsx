@@ -1,7 +1,8 @@
 'use client'
 
+import { formatCurrency } from '@/lib/format'
 import { submitLoanApplication } from '@/lib/loanApi'
-import { formatCurrency, LOAN_PURPOSES, validators } from '@/lib/validation'
+import { LOAN_PURPOSES, validators } from '@/lib/validation'
 import { useState } from 'react'
 import InputEmail from './inputs/InputEmail'
 import InputNumber from './inputs/InputNumber'
