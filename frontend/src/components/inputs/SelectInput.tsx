@@ -1,6 +1,6 @@
 import { baseInputClasses, getErrorClasses } from './base'
 
-interface SelectFieldProps {
+interface SelectInputProps {
   id: string
   label: string
   value: string
@@ -11,7 +11,7 @@ interface SelectFieldProps {
   required?: boolean
 }
 
-export default function SelectField({
+export default function SelectInput({
   id,
   label,
   value,
@@ -20,7 +20,7 @@ export default function SelectField({
   error,
   onChange,
   required = false,
-}: SelectFieldProps) {
+}: SelectInputProps) {
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">

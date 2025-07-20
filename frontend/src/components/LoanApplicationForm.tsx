@@ -7,7 +7,7 @@ import InputEmail from './inputs/InputEmail'
 import InputNumber from './inputs/InputNumber'
 import InputTel from './inputs/InputTel'
 import InputText from './inputs/InputText'
-import SelectField from './inputs/SelectField'
+import SelectInput from './inputs/SelectInput'
 import StatusMessage from './StatusMessage'
 
 interface LoanApplicationData {
@@ -149,7 +149,7 @@ export default function LoanApplicationForm() {
           required
         />
 
-        <SelectField
+        <SelectInput
           id="loanPurpose"
           label="Loan Purpose"
           value={formData.loanPurpose}
