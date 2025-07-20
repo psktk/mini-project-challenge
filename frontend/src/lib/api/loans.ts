@@ -11,10 +11,10 @@ export interface LoanApplicationData {
 }
 
 export interface LoanApplicationResponse {
-  id: string
-  status: string
-  message: string
-  submittedAt: string
+  applicationId: string
+  eligible: boolean
+  reason: string
+  timestamp: string
 }
 
 export const createLoanApplication = async (data: LoanApplicationData): Promise<LoanApplicationResponse> => {

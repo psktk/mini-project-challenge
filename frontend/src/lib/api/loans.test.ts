@@ -19,23 +19,23 @@ describe('createLoanApplication', () => {
     email: 'john.doe@example.com',
   }
 
-  const mockSuccessResponse: LoanApplicationResponse = {
-    id: 'loan-123',
-    status: 'pending',
-    message: 'Application submitted successfully',
-    submittedAt: '2025-07-20T10:30:00Z',
+  const mockedRes: LoanApplicationResponse = {
+    applicationId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+    eligible: true,
+    reason: 'Eligible under base rules',
+    timestamp: '2025-07-19T19:34:56+07:00',
   }
 
   describe('success cases', () => {
     it('should successfully create a loan application with valid data', async () => {
       mockedApiClient.post.mockResolvedValue({
-        data: mockSuccessResponse,
+        data: mockedRes,
       } as any)
 
       const result = await createLoanApplication(mockedData)
 
       expect(mockedApiClient.post).toHaveBeenCalledWith('/api/v1/loans', mockedData)
-      expect(result).toEqual(mockSuccessResponse)
+      expect(result).toEqual(mockedRes)
     })
   })
 
