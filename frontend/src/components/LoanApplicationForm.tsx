@@ -2,7 +2,16 @@
 
 import { formatCurrency } from '@/lib/format'
 import { submitLoanApplication } from '@/lib/loanApi'
-import { LOAN_PURPOSES, validators } from '@/lib/validation'
+import {
+  LOAN_PURPOSES,
+  validateAge,
+  validateEmail,
+  validateFullName,
+  validateLoanAmount,
+  validateLoanPurpose,
+  validateMonthlyIncome,
+  validatePhoneNumber,
+} from '@/lib/validation'
 import { useState } from 'react'
 import InputEmail from './inputs/InputEmail'
 import InputNumber from './inputs/InputNumber'
@@ -62,13 +71,13 @@ export default function LoanApplicationForm() {
 
   const validateForm = (): boolean => {
     const newErrors: ValidationErrors = {
-      fullName: validators.fullName(formData.fullName),
-      monthlyIncome: validators.monthlyIncome(formData.monthlyIncome),
-      loanAmount: validators.loanAmount(formData.loanAmount),
-      loanPurpose: validators.loanPurpose(formData.loanPurpose),
-      age: validators.age(formData.age),
-      phoneNumber: validators.phoneNumber(formData.phoneNumber),
-      email: validators.email(formData.email),
+      fullName: validateFullName(formData.fullName),
+      monthlyIncome: validateMonthlyIncome(formData.monthlyIncome),
+      loanAmount: validateLoanAmount(formData.loanAmount),
+      loanPurpose: validateLoanPurpose(formData.loanPurpose),
+      age: validateAge(formData.age),
+      phoneNumber: validatePhoneNumber(formData.phoneNumber),
+      email: validateEmail(formData.email),
     }
 
     // Remove undefined errors

@@ -73,14 +73,3 @@ export const validateEmail = (email: string): string | undefined => {
   if (!emailRegex.test(email)) return 'Please enter a valid email address'
   return undefined
 }
-
-// Legacy validators object for backward compatibility
-export const validators = {
-  fullName: validateFullName,
-  monthlyIncome: validateMonthlyIncome,
-  loanAmount: validateLoanAmount,
-  loanPurpose: validateLoanPurpose,
-  age: validateAge,
-  phoneNumber: validatePhoneNumber,
-  email: validateEmail,
-}
