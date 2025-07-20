@@ -1,4 +1,5 @@
 import { baseInputClasses, getErrorClasses } from './base'
+import ErrorMessage from './ErrorMessage'
 
 interface SelectInputProps {
   id: string
@@ -39,7 +40,7 @@ export default function SelectInput({
           </option>
         ))}
       </select>
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      <ErrorMessage error={error} />
     </div>
   )
 }

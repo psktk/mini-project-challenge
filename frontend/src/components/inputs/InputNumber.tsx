@@ -1,4 +1,5 @@
 import { BaseInputProps, baseInputClasses, getErrorClasses } from './base'
+import ErrorMessage from './ErrorMessage'
 
 interface InputNumberProps extends BaseInputProps {
   value: number | string
@@ -35,7 +36,7 @@ export default function InputNumber({
         className={`${baseInputClasses} ${getErrorClasses(error)}`}
         placeholder={placeholder}
       />
-      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      <ErrorMessage error={error} />
       {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
     </div>
   )
