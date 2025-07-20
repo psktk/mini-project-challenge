@@ -1,4 +1,4 @@
-import { validateFullName, VALIDATION_RULES } from './validation'
+import { validateFullName } from './validation'
 
 describe('validateFullName', () => {
   it('returns undefined for valid names', () => {
@@ -9,15 +9,14 @@ describe('validateFullName', () => {
 
   it('returns error for empty input', () => {
     expect(validateFullName('')).toBe('Full name is required')
+    expect(validateFullName('   ')).toBe('Full name is required')
   })
 
   it('returns error for names that are too short', () => {
-    expect(validateFullName('A')).toBe(`Full name must be at least ${VALIDATION_RULES.fullName.minLength} characters`)
+    expect(validateFullName('A')).toBe(`Full name must be at least 2 characters`)
   })
 
   it('returns error for names that are too long', () => {
-    expect(validateFullName('A'.repeat(256))).toBe(
-      `Full name must be less than ${VALIDATION_RULES.fullName.maxLength} characters`
-    )
+    expect(validateFullName('A'.repeat(256))).toBe(`Full name must be less than 255 characters`)
   })
 })
