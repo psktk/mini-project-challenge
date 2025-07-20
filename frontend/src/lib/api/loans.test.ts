@@ -1,15 +1,15 @@
 import apiClient from './client'
-import { createLoanApplication, LoanApplicationData, LoanApplicationResponse } from './loans'
+import { createLoan, Loan, LoanResponse } from './loans'
 
 jest.mock('./client')
 const mockedApiClient = apiClient as jest.Mocked<typeof apiClient>
 
-describe('createLoanApplication', () => {
+describe('createLoan', () => {
   beforeEach(() => {
     jest.clearAllMocks()
   })
 
-  const mockedData: LoanApplicationData = {
+  const validLoanData: Loan = {
     fullName: 'John Doe',
     monthlyIncome: 50000,
     loanAmount: 100000,
@@ -19,7 +19,7 @@ describe('createLoanApplication', () => {
     email: 'john.doe@example.com',
   }
 
-  const mockedRes: LoanApplicationResponse = {
+  const mockLoanResponse: LoanResponse = {
     applicationId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
     eligible: true,
     reason: 'Eligible under base rules',
@@ -27,15 +27,15 @@ describe('createLoanApplication', () => {
   }
 
   describe('success cases', () => {
-    it('should successfully create a loan application with valid data', async () => {
+    it('should successfully create a loan with valid data', async () => {
       mockedApiClient.post.mockResolvedValue({
-        data: mockedRes,
+        data: mockLoanResponse,
       } as any)
 
-      const result = await createLoanApplication(mockedData)
+      const result = await createLoan(validLoanData)
 
-      expect(mockedApiClient.post).toHaveBeenCalledWith('/api/v1/loans', mockedData)
-      expect(result).toEqual(mockedRes)
+      expect(mockedApiClient.post).toHaveBeenCalledWith('/api/v1/loans', validLoanData)
+      expect(result).toEqual(mockLoanResponse)
     })
   })
 
@@ -45,8 +45,8 @@ describe('createLoanApplication', () => {
       mockedApiClient.post.mockRejectedValue(networkError)
       const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
 
-      await expect(createLoanApplication(mockedData)).rejects.toThrow('Network Error')
-      expect(consoleSpy).toHaveBeenCalledWith('Error creating loan application:', networkError)
+      await expect(createLoan(validLoanData)).rejects.toThrow('Network Error')
+      expect(consoleSpy).toHaveBeenCalledWith('Error creating loan:', networkError)
 
       consoleSpy.mockRestore()
     })
@@ -61,8 +61,8 @@ describe('createLoanApplication', () => {
       mockedApiClient.post.mockRejectedValue(serverError)
       const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
 
-      await expect(createLoanApplication(mockedData)).rejects.toEqual(serverError)
-      expect(consoleSpy).toHaveBeenCalledWith('Error creating loan application:', serverError)
+      await expect(createLoan(validLoanData)).rejects.toEqual(serverError)
+      expect(consoleSpy).toHaveBeenCalledWith('Error creating loan:', serverError)
 
       consoleSpy.mockRestore()
     })

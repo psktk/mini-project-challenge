@@ -1,6 +1,6 @@
 'use client'
 
-import { createLoanApplication } from '@/lib/api/loans'
+import { createLoan } from '@/lib/api/loans'
 import { formatCurrency } from '@/lib/format'
 import {
   LOAN_PURPOSES,
@@ -108,7 +108,7 @@ export default function LoanApplicationForm() {
     setSubmitSuccess(false)
 
     try {
-      await createLoanApplication(formData)
+      await createLoan(formData)
       setSubmitSuccess(true)
       resetForm()
     } catch (error) {

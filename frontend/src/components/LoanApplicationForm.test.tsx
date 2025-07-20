@@ -1,5 +1,5 @@
 import LoanApplicationForm from '@/components/LoanApplicationForm'
-import { createLoanApplication } from '@/lib/api/loans'
+import { createLoan } from '@/lib/api/loans'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
@@ -10,7 +10,7 @@ const mockSubmitLoanApplication = jest.fn()
 describe('LoanApplicationForm', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    ;(createLoanApplication as jest.Mock).mockImplementation(mockSubmitLoanApplication)
+    ;(createLoan as jest.Mock).mockImplementation(mockSubmitLoanApplication)
   })
 
   it('renders all form fields', () => {
