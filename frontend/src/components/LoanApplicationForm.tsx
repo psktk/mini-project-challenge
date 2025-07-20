@@ -24,8 +24,202 @@ interface ValidationErrors {
   email?: string
 }
 
+interface BaseInputProps {
+  id: string
+  label: string
+  placeholder: string
+  error?: string
+  required?: boolean
+  helperText?: string
+}
+
+interface InputTextProps extends BaseInputProps {
+  value: string
+  onChange: (value: string) => void
+}
+
+interface InputNumberProps extends BaseInputProps {
+  value: number | string
+  onChange: (value: number) => void
+  min?: string
+  max?: string
+}
+
+interface InputEmailProps extends BaseInputProps {
+  value: string
+  onChange: (value: string) => void
+}
+
+interface InputTelProps extends BaseInputProps {
+  value: string
+  onChange: (value: string) => void
+}
+
+interface SelectFieldProps {
+  id: string
+  label: string
+  value: string
+  options: readonly string[]
+  placeholder: string
+  error?: string
+  onChange: (value: string) => void
+  required?: boolean
+}
+
+// Base styling constants
+const baseInputClasses =
+  'w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none'
+
+// Text Input Component
+function InputText({ id, label, value, placeholder, error, onChange, required = false, helperText }: InputTextProps) {
+  const errorClasses = error ? 'border-red-500' : 'border-gray-300'
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">
+        {label} {required && '*'}
+      </label>
+      <input
+        type="text"
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${baseInputClasses} ${errorClasses}`}
+        placeholder={placeholder}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
+    </div>
+  )
+}
+
+// Number Input Component
+function InputNumber({
+  id,
+  label,
+  value,
+  placeholder,
+  error,
+  onChange,
+  min,
+  max,
+  required = false,
+  helperText,
+}: InputNumberProps) {
+  const errorClasses = error ? 'border-red-500' : 'border-gray-300'
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">
+        {label} {required && '*'}
+      </label>
+      <input
+        type="number"
+        id={id}
+        min={min}
+        max={max}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className={`${baseInputClasses} ${errorClasses}`}
+        placeholder={placeholder}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
+    </div>
+  )
+}
+
+// Email Input Component
+function InputEmail({ id, label, value, placeholder, error, onChange, required = false, helperText }: InputEmailProps) {
+  const errorClasses = error ? 'border-red-500' : 'border-gray-300'
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">
+        {label} {required && '*'}
+      </label>
+      <input
+        type="email"
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${baseInputClasses} ${errorClasses}`}
+        placeholder={placeholder}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
+    </div>
+  )
+}
+
+// Phone Input Component
+function InputTel({ id, label, value, placeholder, error, onChange, required = false, helperText }: InputTelProps) {
+  const errorClasses = error ? 'border-red-500' : 'border-gray-300'
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">
+        {label} {required && '*'}
+      </label>
+      <input
+        type="tel"
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${baseInputClasses} ${errorClasses}`}
+        placeholder={placeholder}
+      />
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+      {helperText && <p className="mt-1 text-xs text-gray-500">{helperText}</p>}
+    </div>
+  )
+}
+
+// Select Field Component
+function SelectField({ id, label, value, options, placeholder, error, onChange, required = false }: SelectFieldProps) {
+  const errorClasses = error ? 'border-red-500' : 'border-gray-300'
+
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-gray-700">
+        {label} {required && '*'}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${baseInputClasses} ${errorClasses}`}
+      >
+        <option value="">{placeholder}</option>
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+      {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
+    </div>
+  )
+}
+
+// Status Message Component
+function StatusMessage({ type, title, message }: { type: 'success' | 'error'; title: string; message: string }) {
+  const isSuccess = type === 'success'
+  const bgColor = isSuccess ? 'bg-green-100' : 'bg-red-100'
+  const borderColor = isSuccess ? 'border-green-400' : 'border-red-400'
+  const textColor = isSuccess ? 'text-green-700' : 'text-red-700'
+
+  return (
+    <div className={`mt-4 rounded border ${borderColor} ${bgColor} p-4 ${textColor}`}>
+      <h3 className="font-medium">{title}</h3>
+      <p>{message}</p>
+    </div>
+  )
+}
+
 export default function LoanApplicationForm() {
-  const [formData, setFormData] = useState<LoanApplicationData>({
+  // Initial form state
+  const initialFormData: LoanApplicationData = {
     fullName: '',
     monthlyIncome: 0,
     loanAmount: 0,
@@ -33,14 +227,16 @@ export default function LoanApplicationForm() {
     age: 0,
     phoneNumber: '',
     email: '',
-  })
+  }
 
+  // State management
+  const [formData, setFormData] = useState<LoanApplicationData>(initialFormData)
   const [errors, setErrors] = useState<ValidationErrors>({})
   const [loading, setLoading] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string>('')
 
-  // Handle input changes
+  // Form handlers
   const handleInputChange = (field: keyof LoanApplicationData, value: string | number) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
 
@@ -50,7 +246,6 @@ export default function LoanApplicationForm() {
     }
   }
 
-  // Validate all fields
   const validateForm = (): boolean => {
     const newErrors: ValidationErrors = {
       fullName: validators.fullName(formData.fullName),
@@ -73,7 +268,11 @@ export default function LoanApplicationForm() {
     return Object.keys(newErrors).length === 0
   }
 
-  // Handle form submission
+  const resetForm = () => {
+    setFormData(initialFormData)
+    setErrors({})
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
@@ -88,16 +287,7 @@ export default function LoanApplicationForm() {
     try {
       await submitLoanApplication(formData)
       setSubmitSuccess(true)
-      // Reset form
-      setFormData({
-        fullName: '',
-        monthlyIncome: 0,
-        loanAmount: 0,
-        loanPurpose: '',
-        age: 0,
-        phoneNumber: '',
-        email: '',
-      })
+      resetForm()
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Failed to submit application')
     } finally {
@@ -110,149 +300,85 @@ export default function LoanApplicationForm() {
       <h1 className="mb-8 text-center text-3xl font-bold text-gray-800">Loan Pre-Qualification Application</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Full Name */}
-        <div>
-          <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-gray-700">
-            Full Name *
-          </label>
-          <input
-            type="text"
-            id="fullName"
-            value={formData.fullName}
-            onChange={(e) => handleInputChange('fullName', e.target.value)}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.fullName ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Enter your full name"
-          />
-          {errors.fullName && <p className="mt-1 text-sm text-red-600">{errors.fullName}</p>}
-        </div>
+        <InputText
+          id="fullName"
+          label="Full Name"
+          value={formData.fullName}
+          placeholder="Enter your full name"
+          error={errors.fullName}
+          onChange={(value) => handleInputChange('fullName', value)}
+          required
+        />
 
-        {/* Monthly Income */}
-        <div>
-          <label htmlFor="monthlyIncome" className="mb-2 block text-sm font-medium text-gray-700">
-            Monthly Income (THB) *
-          </label>
-          <input
-            type="number"
-            id="monthlyIncome"
-            min="5000"
-            max="5000000"
-            value={formData.monthlyIncome || ''}
-            onChange={(e) => handleInputChange('monthlyIncome', Number(e.target.value))}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.monthlyIncome ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Enter your monthly income"
-          />
-          {errors.monthlyIncome && <p className="mt-1 text-sm text-red-600">{errors.monthlyIncome}</p>}
-          <p className="mt-1 text-xs text-gray-500">
-            Range: {formatCurrency(5000)} - {formatCurrency(5000000)}
-          </p>
-        </div>
+        <InputNumber
+          id="monthlyIncome"
+          label="Monthly Income (THB)"
+          min="5000"
+          max="5000000"
+          value={formData.monthlyIncome || ''}
+          placeholder="Enter your monthly income"
+          error={errors.monthlyIncome}
+          onChange={(value) => handleInputChange('monthlyIncome', value)}
+          helperText={`Range: ${formatCurrency(5000)} - ${formatCurrency(5000000)}`}
+          required
+        />
 
-        {/* Loan Amount */}
-        <div>
-          <label htmlFor="loanAmount" className="mb-2 block text-sm font-medium text-gray-700">
-            Loan Amount (THB) *
-          </label>
-          <input
-            type="number"
-            id="loanAmount"
-            min="1000"
-            max="5000000"
-            value={formData.loanAmount || ''}
-            onChange={(e) => handleInputChange('loanAmount', Number(e.target.value))}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.loanAmount ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Enter desired loan amount"
-          />
-          {errors.loanAmount && <p className="mt-1 text-sm text-red-600">{errors.loanAmount}</p>}
-          <p className="mt-1 text-xs text-gray-500">
-            Range: {formatCurrency(1000)} - {formatCurrency(5000000)}
-          </p>
-        </div>
+        <InputNumber
+          id="loanAmount"
+          label="Loan Amount (THB)"
+          min="1000"
+          max="5000000"
+          value={formData.loanAmount || ''}
+          placeholder="Enter desired loan amount"
+          error={errors.loanAmount}
+          onChange={(value) => handleInputChange('loanAmount', value)}
+          helperText={`Range: ${formatCurrency(1000)} - ${formatCurrency(5000000)}`}
+          required
+        />
 
-        {/* Loan Purpose */}
-        <div>
-          <label htmlFor="loanPurpose" className="mb-2 block text-sm font-medium text-gray-700">
-            Loan Purpose *
-          </label>
-          <select
-            id="loanPurpose"
-            value={formData.loanPurpose}
-            onChange={(e) => handleInputChange('loanPurpose', e.target.value)}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.loanPurpose ? 'border-red-500' : 'border-gray-300'
-            }`}
-          >
-            <option value="">Select loan purpose</option>
-            {LOAN_PURPOSES.map((purpose) => (
-              <option key={purpose} value={purpose}>
-                {purpose}
-              </option>
-            ))}
-          </select>
-          {errors.loanPurpose && <p className="mt-1 text-sm text-red-600">{errors.loanPurpose}</p>}
-        </div>
+        <SelectField
+          id="loanPurpose"
+          label="Loan Purpose"
+          value={formData.loanPurpose}
+          options={LOAN_PURPOSES}
+          placeholder="Select loan purpose"
+          error={errors.loanPurpose}
+          onChange={(value) => handleInputChange('loanPurpose', value)}
+          required
+        />
 
-        {/* Age */}
-        <div>
-          <label htmlFor="age" className="mb-2 block text-sm font-medium text-gray-700">
-            Age *
-          </label>
-          <input
-            type="number"
-            id="age"
-            min="1"
-            max="150"
-            value={formData.age || ''}
-            onChange={(e) => handleInputChange('age', Number(e.target.value))}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.age ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Enter your age"
-          />
-          {errors.age && <p className="mt-1 text-sm text-red-600">{errors.age}</p>}
-        </div>
+        <InputNumber
+          id="age"
+          label="Age"
+          min="1"
+          max="150"
+          value={formData.age || ''}
+          placeholder="Enter your age"
+          error={errors.age}
+          onChange={(value) => handleInputChange('age', value)}
+          required
+        />
 
-        {/* Phone Number */}
-        <div>
-          <label htmlFor="phoneNumber" className="mb-2 block text-sm font-medium text-gray-700">
-            Phone Number *
-          </label>
-          <input
-            type="tel"
-            id="phoneNumber"
-            value={formData.phoneNumber}
-            onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.phoneNumber ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Enter your phone number (10 digits)"
-          />
-          {errors.phoneNumber && <p className="mt-1 text-sm text-red-600">{errors.phoneNumber}</p>}
-          <p className="mt-1 text-xs text-gray-500">Example: 0812345678</p>
-        </div>
+        <InputTel
+          id="phoneNumber"
+          label="Phone Number"
+          value={formData.phoneNumber}
+          placeholder="Enter your phone number (10 digits)"
+          error={errors.phoneNumber}
+          onChange={(value) => handleInputChange('phoneNumber', value)}
+          helperText="Example: 0812345678"
+          required
+        />
 
-        {/* Email */}
-        <div>
-          <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-700">
-            Email Address *
-          </label>
-          <input
-            type="email"
-            id="email"
-            value={formData.email}
-            onChange={(e) => handleInputChange('email', e.target.value)}
-            className={`w-full rounded-md border px-3 py-2 text-black shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none ${
-              errors.email ? 'border-red-500' : 'border-gray-300'
-            }`}
-            placeholder="Enter your email address"
-          />
-          {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
-        </div>
+        <InputEmail
+          id="email"
+          label="Email Address"
+          value={formData.email}
+          placeholder="Enter your email address"
+          error={errors.email}
+          onChange={(value) => handleInputChange('email', value)}
+          required
+        />
 
         {/* Submit Button */}
         <div className="pt-4">
@@ -269,23 +395,16 @@ export default function LoanApplicationForm() {
           </button>
         </div>
 
-        {/* Success Message */}
+        {/* Status Messages */}
         {submitSuccess && (
-          <div className="mt-4 rounded border border-green-400 bg-green-100 p-4 text-green-700">
-            <h3 className="font-medium">Application Submitted Successfully!</h3>
-            <p>
-              Your loan pre-qualification application has been received. We will review it and get back to you soon.
-            </p>
-          </div>
+          <StatusMessage
+            type="success"
+            title="Application Submitted Successfully!"
+            message="Your loan pre-qualification application has been received. We will review it and get back to you soon."
+          />
         )}
 
-        {/* Error Message */}
-        {submitError && (
-          <div className="mt-4 rounded border border-red-400 bg-red-100 p-4 text-red-700">
-            <h3 className="font-medium">Submission Failed</h3>
-            <p>{submitError}</p>
-          </div>
-        )}
+        {submitError && <StatusMessage type="error" title="Submission Failed" message={submitError} />}
       </form>
     </div>
   )
