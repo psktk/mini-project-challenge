@@ -54,10 +54,7 @@ export const validateLoanPurpose = (purpose: string): string | undefined => {
 }
 
 export const validateAge = (age: number): string | undefined => {
-  const MAX_AGE = 150
-
-  if (!age || age <= 0) return 'Age is required and must be greater than 0'
-  if (age > MAX_AGE) return 'Please enter a valid age'
+  if (!age || age <= 0) return 'Age is required'
   return undefined
 }
 

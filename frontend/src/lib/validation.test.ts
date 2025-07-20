@@ -1,4 +1,10 @@
-import { validateFullName, validateLoanAmount, validateLoanPurpose, validateMonthlyIncome } from './validation'
+import {
+  validateAge,
+  validateFullName,
+  validateLoanAmount,
+  validateLoanPurpose,
+  validateMonthlyIncome,
+} from './validation'
 
 describe('validateFullName', () => {
   it('returns undefined for valid names', () => {
@@ -83,5 +89,17 @@ describe('validateLoanPurpose', () => {
     expect(validateLoanPurpose('invalid')).toBe('Please select a valid loan purpose')
     expect(validateLoanPurpose('vacation')).toBe('Please select a valid loan purpose')
     expect(validateLoanPurpose('shopping')).toBe('Please select a valid loan purpose')
+  })
+})
+
+describe('validateAge', () => {
+  it('returns undefined for valid ages', () => {
+    expect(validateAge(1)).toBeUndefined()
+    expect(validateAge(200)).toBeUndefined()
+  })
+
+  it('returns error for invalid or missing age', () => {
+    expect(validateAge(0)).toBe('Age is required')
+    expect(validateAge(-1)).toBe('Age is required')
   })
 })
