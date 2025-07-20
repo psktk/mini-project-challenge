@@ -27,7 +27,7 @@ export const VALIDATION_RULES = {
 } as const
 
 export const validateFullName = (name: string): string | undefined => {
-  if (!name.trim()) return 'Full name is required'
+  if (!name) return 'Full name is required'
   if (name.length < VALIDATION_RULES.fullName.minLength) {
     return `Full name must be at least ${VALIDATION_RULES.fullName.minLength} characters`
   }
