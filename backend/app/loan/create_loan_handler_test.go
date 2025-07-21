@@ -80,12 +80,12 @@ func TestCreateLoan(t *testing.T) {
 
 		assert.Equal(t, http.StatusOK, w.Code)
 
-		var response LoanResult
-		json.Unmarshal(w.Body.Bytes(), &response)
-		assert.Equal(t, "APP-123456", response.ApplicationID)
-		assert.Equal(t, true, response.Eligible)
-		assert.Equal(t, "Eligible under base rules", response.Reason)
-		assert.NotEmpty(t, response.Timestamp)
-		assert.True(t, strings.HasSuffix(response.Timestamp, "+07:00"))
+		var res LoanResult
+		json.Unmarshal(w.Body.Bytes(), &res)
+		assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
+		assert.Equal(t, true, res.Eligible)
+		assert.Equal(t, "Eligible under base rules", res.Reason)
+		assert.NotEmpty(t, res.Timestamp)
+		assert.True(t, strings.HasSuffix(res.Timestamp, "+07:00"))
 	})
 }

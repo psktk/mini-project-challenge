@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/google/uuid"
 )
 
 func (h *handler) CreateLoan(c *gin.Context) {
@@ -21,7 +22,7 @@ func (h *handler) CreateLoan(c *gin.Context) {
 	loc, _ := time.LoadLocation("Asia/Bangkok")
 	ts := time.Now().In(loc)
 	res := LoanResult{
-		ApplicationID: "APP-123456",
+		ApplicationID: uuid.NewString(),
 		Eligible:      true,
 		Reason:        "Eligible under base rules",
 	}
