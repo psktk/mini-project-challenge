@@ -16,6 +16,15 @@ repos:
         pass_filenames: false
         always_run: true
         description: Run all frontend unit tests
+      - id: run-all-tests
+        name: Run All Tests (Backend, Frontend, E2E)
+        entry: make test
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
+        verbose: true
+        description: Run complete test suite including E2E tests before push
 
   # General hooks
   - repo: https://github.com/pre-commit/pre-commit-hooks
