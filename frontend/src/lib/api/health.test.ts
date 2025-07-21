@@ -13,9 +13,7 @@ describe('healthCheck', () => {
 
   describe('success cases', () => {
     it('should successfully perform health check', async () => {
-      mockedApiClient.get.mockResolvedValue({
-        data: mockHealthResponse,
-      } as any)
+      mockedApiClient.get.mockResolvedValue({ data: mockHealthResponse })
 
       const result = await healthCheck()
 

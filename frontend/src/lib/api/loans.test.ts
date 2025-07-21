@@ -28,9 +28,7 @@ describe('createLoan', () => {
 
   describe('success cases', () => {
     it('should successfully create a loan with valid data', async () => {
-      mockedApiClient.post.mockResolvedValue({
-        data: mockLoanResponse,
-      } as any)
+      mockedApiClient.post.mockResolvedValue({ data: mockLoanResponse })
 
       const result = await createLoan(validLoanData)
 
