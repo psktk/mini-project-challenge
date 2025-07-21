@@ -127,40 +127,28 @@ fed-test:
 # Run e2e
 .PHONY: e2e
 e2e:
+	@echo "🔴 Killing any existing backend and frontend processes..."
+	@$(MAKE) stop-local
+	@echo ""
 	@echo "🚀 Step 1/4: Building applications..."
 	@$(MAKE) build
 	@echo ""
 	@echo "🚀 Step 2/4: Starting backend service..."
-	@cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && ./main & echo $$! > backend.pid
+	@cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && ./main &
 	@sleep 3
 	@echo ""
 	@echo "🚀 Step 3/4: Starting frontend service..."
-	@cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm start & echo $$! > frontend.pid
+	@cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm start &
 	@sleep 5
 	@echo ""
 	@echo "🚀 Step 4/4: Running Playwright tests..."
 	@cd e2e && npm install && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm test; \
 	TEST_RESULT=$$?; \
-	cd ..; \
-	echo "🛑 Stopping backend and frontend services..."; \
-	if [ -f backend.pid ]; then \
-		BACKEND_PID=$$(cat backend.pid); \
-		if [ ! -z "$$BACKEND_PID" ]; then \
-			echo "Killing backend process $$BACKEND_PID"; \
-			kill $$BACKEND_PID 2>/dev/null || echo "Backend process already stopped"; \
-		fi; \
-		rm -f backend.pid; \
-	fi; \
-	if [ -f frontend.pid ]; then \
-		FRONTEND_PID=$$(cat frontend.pid); \
-		if [ ! -z "$$FRONTEND_PID" ]; then \
-			echo "Killing frontend process $$FRONTEND_PID"; \
-			kill $$FRONTEND_PID 2>/dev/null || echo "Frontend process already stopped"; \
-		fi; \
-		rm -f frontend.pid; \
-	fi; \
 	if [ $$TEST_RESULT -eq 0 ]; then echo "✅ E2E tests passed!"; else echo "❌ E2E tests failed!"; fi; \
 	exit $$TEST_RESULT
+	@echo ""
+	@echo "🔴 Killing backend and frontend processes..."
+	@$(MAKE) stop-local
 
 # Run all tests (backend, frontend, then e2e)
 .PHONY: test
