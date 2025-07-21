@@ -35,8 +35,12 @@ func (l LoanRequest) toRecord(r LoanResult, t time.Time) LoanRecord {
 	}
 }
 
-type handler struct{}
+type handler struct {
+	storage storager
+}
 
-func NewHandler() *handler {
-	return &handler{}
+func NewHandler(storage storager) *handler {
+	return &handler{
+		storage: storage,
+	}
 }

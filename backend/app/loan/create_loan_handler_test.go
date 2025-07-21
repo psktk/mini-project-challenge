@@ -1,6 +1,7 @@
 package loan
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -11,9 +12,17 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+type mockCreateLoanStorage struct {
+	err error
+}
+
+func (m *mockCreateLoanStorage) CreateLoan(ctx context.Context, l LoanRecord) error {
+	return m.err
+}
+
 func TestCreateLoan(t *testing.T) {
 	t.Run("binding_fails", func(t *testing.T) {
-		h := &handler{}
+		h := NewHandler(&mockCreateLoanStorage{})
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
 
@@ -30,8 +39,29 @@ func TestCreateLoan(t *testing.T) {
 		assert.Contains(t, response, "details")
 	})
 
+	t.Run("should respond 500 when storage error", func(t *testing.T) {
+		h := NewHandler(&mockCreateLoanStorage{err: assert.AnError})
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+
+		c.Request, _ = http.NewRequest("POST", "/api/v1/loans", strings.NewReader(`{
+			"fullName": "John Doe",
+			"monthlyIncome": 50000,
+			"loanAmount": 100000,
+			"loanPurpose": "personal",
+			"age": 30,
+			"phoneNumber": "0812345678",
+			"email": "john@example.com"
+		}`))
+		c.Request.Header.Set("Content-Type", "application/json")
+
+		h.CreateLoan(c)
+
+		assert.Equal(t, http.StatusInternalServerError, w.Code)
+	})
+
 	t.Run("success", func(t *testing.T) {
-		h := &handler{}
+		h := NewHandler(&mockCreateLoanStorage{})
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
 

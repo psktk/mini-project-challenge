@@ -50,7 +50,7 @@ func setupRouter() *gin.Engine {
 	// API v1 routes
 	v1 := router.Group("/api/v1")
 	{
-		h := loan.NewHandler()
+		h := loan.NewHandler(nil)
 		v1.POST("/loans", h.CreateLoan)
 	}
 

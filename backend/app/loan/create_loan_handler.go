@@ -19,12 +19,22 @@ func (h *handler) CreateLoan(c *gin.Context) {
 	}
 
 	loc, _ := time.LoadLocation("Asia/Bangkok")
-	response := LoanResult{
+	ts := time.Now().In(loc)
+	res := LoanResult{
 		ApplicationID: "APP-123456",
 		Eligible:      true,
 		Reason:        "Eligible under base rules",
-		Timestamp:     time.Now().In(loc).Format(time.RFC3339),
 	}
 
-	c.JSON(http.StatusOK, response)
+	if err := h.storage.CreateLoan(c.Request.Context(), req.toRecord(res, ts)); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error":   "Failed to create loan",
+			"details": err.Error(),
+		})
+		return
+	}
+
+	res.Timestamp = ts.Format(time.RFC3339)
+
+	c.JSON(http.StatusOK, res)
 }
