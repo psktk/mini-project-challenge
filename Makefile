@@ -31,15 +31,23 @@ start-local:
 .PHONY: build
 build:
 	@echo "Building backend..."
-	@cd backend && echo "TODO: fix me - build backend app"
+	@cd backend && go build -o main .
+	@echo "Backend binary built: backend/main"
 	@echo "Building frontend..."
-	@cd frontend && echo "TODO: fix me - build frontend app"
+	@cd frontend && npm run build
+	@echo "Frontend build completed: frontend/.next/"
+	@echo "All components built successfully!"
 
 # Clean build artifacts
 .PHONY: clean
 clean:
 	@echo "Cleaning build artifacts..."
-	@echo "TODO: fix me - add steps to clean artifacts build here"
+	@rm -f backend/main
+	@rm -rf backend/coverage.out backend/coverage.html
+	@rm -rf frontend/.next frontend/out
+	@rm -rf frontend/coverage
+	@rm -rf e2e/test-results e2e/playwright-report
+	@echo "Build artifacts cleaned!"
 
 # Build Docker images
 .PHONY: docker-build
