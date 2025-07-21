@@ -126,9 +126,53 @@ fed-test:
 
 # Run e2e
 .PHONY: e2e
+e2e:
+	@echo "🚀 Step 1/4: Building applications..."
+	@$(MAKE) build
+	@echo ""
+	@echo "🚀 Step 2/4: Starting backend service..."
+	@cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && ./main & echo $$! > backend.pid
+	@sleep 3
+	@echo ""
+	@echo "🚀 Step 3/4: Starting frontend service..."
+	@cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm start & echo $$! > frontend.pid
+	@sleep 5
+	@echo ""
+	@echo "🚀 Step 4/4: Running Playwright tests..."
+	@cd e2e && npm install && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm test; \
+	TEST_RESULT=$$?; \
+	cd ..; \
+	echo "🛑 Stopping backend and frontend services..."; \
+	if [ -f backend.pid ]; then \
+		BACKEND_PID=$$(cat backend.pid); \
+		if [ ! -z "$$BACKEND_PID" ]; then \
+			echo "Killing backend process $$BACKEND_PID"; \
+			kill $$BACKEND_PID 2>/dev/null || echo "Backend process already stopped"; \
+		fi; \
+		rm -f backend.pid; \
+	fi; \
+	if [ -f frontend.pid ]; then \
+		FRONTEND_PID=$$(cat frontend.pid); \
+		if [ ! -z "$$FRONTEND_PID" ]; then \
+			echo "Killing frontend process $$FRONTEND_PID"; \
+			kill $$FRONTEND_PID 2>/dev/null || echo "Frontend process already stopped"; \
+		fi; \
+		rm -f frontend.pid; \
+	fi; \
+	if [ $$TEST_RESULT -eq 0 ]; then echo "✅ E2E tests passed!"; else echo "❌ E2E tests failed!"; fi; \
+	exit $$TEST_RESULT
+
+# Run all tests (backend, frontend, then e2e)
+.PHONY: test
 test:
-	@echo "Running e2e tests..."
-	@cd e2e && npm install && npm test
+	@echo "Running all tests..."
+	@echo "1. Running backend tests..."
+	@$(MAKE) bed-test
+	@echo "2. Running frontend tests..."
+	@$(MAKE) fed-test
+	@echo "3. Running e2e tests..."
+	@$(MAKE) e2e
+	@echo "✅ All tests completed!"
 
 
 # Run k6 load tests
