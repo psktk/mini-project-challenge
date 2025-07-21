@@ -1,5 +1,7 @@
 package loan
 
+import "time"
+
 type LoanRequest struct {
 	FullName      string  `json:"fullName" binding:"required,min=2,max=100"`
 	MonthlyIncome float64 `json:"monthlyIncome" binding:"required,min=5000,max=5000000"`
@@ -15,6 +17,22 @@ type LoanResult struct {
 	Eligible      bool   `json:"eligible"`
 	Reason        string `json:"reason"`
 	Timestamp     string `json:"timestamp"`
+}
+
+func (l LoanRequest) toRecord(r LoanResult, t time.Time) LoanRecord {
+	return LoanRecord{
+		ApplicationID: r.ApplicationID,
+		FullName:      l.FullName,
+		MonthlyIncome: l.MonthlyIncome,
+		LoanAmount:    l.LoanAmount,
+		LoanPurpose:   l.LoanPurpose,
+		Age:           l.Age,
+		PhoneNumber:   l.PhoneNumber,
+		Email:         l.Email,
+		Eligible:      r.Eligible,
+		Reason:        r.Reason,
+		Timestamp:     t,
+	}
 }
 
 type handler struct{}
