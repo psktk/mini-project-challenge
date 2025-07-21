@@ -14,10 +14,10 @@ func NewStorage(db *sql.DB) *storage {
 }
 
 type storager interface {
-	CreateLoan(ctx context.Context, l Loan) error
+	CreateLoan(ctx context.Context, l LoanRecord) error
 }
 
-func (s *storage) CreateLoan(ctx context.Context, l Loan) error {
+func (s *storage) CreateLoan(ctx context.Context, l LoanRecord) error {
 	_, err := s.db.ExecContext(ctx, `
 		INSERT INTO loans (application_id, full_name, monthly_income, loan_amount,
 			loan_purpose, age, phone_number, email, eligible, reason, timestamp)
