@@ -20,6 +20,9 @@ start:
 .PHONY: start-local
 start-local:
 	@echo "Starting local development..."
+	@echo "Checking dependencies..."
+	@cd backend && go mod download
+	@cd frontend && npm install
 	@echo "Starting backend and frontend (use Ctrl+C to stop)..."
 	@trap 'kill %1 %2 2>/dev/null; exit' INT; \
 	(cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && go run .) & \
