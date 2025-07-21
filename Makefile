@@ -110,7 +110,7 @@ fed-test:
 .PHONY: e2e
 test:
 	@echo "Running e2e tests..."
-	@cd e2e && echo "TODO: fix me -- script run Robot framework or Playwright"
+	@cd e2e && npm install && npm test
 
 
 # Run k6 load tests
