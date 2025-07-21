@@ -30,6 +30,21 @@ start-local:
 	(cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm run dev) & \
 	wait
 
+.PHONY: stop-local
+stop-local:
+	@echo "Stopping local development services..."
+	@echo "Killing processes on ports 30080, 30090..."
+	@for port in 30080 30090; do \
+		PID=$$(lsof -ti:$$port 2>/dev/null); \
+		if [ ! -z "$$PID" ]; then \
+			echo "Killing process $$PID on port $$port"; \
+			kill $$PID 2>/dev/null || echo "Failed to kill process on port $$port"; \
+		else \
+			echo "No process found on port $$port"; \
+		fi; \
+	done
+	@echo "✅ Local development services stopped."
+
 # Build all components
 .PHONY: build
 build:
