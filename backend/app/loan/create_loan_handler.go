@@ -8,7 +8,7 @@ import (
 )
 
 func (h *handler) CreateLoan(c *gin.Context) {
-	var req Loan
+	var req LoanRequest
 
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{
@@ -19,7 +19,7 @@ func (h *handler) CreateLoan(c *gin.Context) {
 	}
 
 	loc, _ := time.LoadLocation("Asia/Bangkok")
-	response := LoanResponse{
+	response := LoanResult{
 		ApplicationID: "APP-123456",
 		Eligible:      true,
 		Reason:        "Eligible under base rules",

@@ -1,7 +1,6 @@
 package loan
 
-type Loan struct {
-	LoanResponse
+type LoanRequest struct {
 	FullName      string  `json:"fullName" binding:"required,min=2,max=100"`
 	MonthlyIncome float64 `json:"monthlyIncome" binding:"required,min=5000,max=5000000"`
 	LoanAmount    float64 `json:"loanAmount" binding:"required,min=1000,max=5000000"`
@@ -11,7 +10,7 @@ type Loan struct {
 	Email         string  `json:"email" binding:"required,email"`
 }
 
-type LoanResponse struct {
+type LoanResult struct {
 	ApplicationID string `json:"applicationId"`
 	Eligible      bool   `json:"eligible"`
 	Reason        string `json:"reason"`

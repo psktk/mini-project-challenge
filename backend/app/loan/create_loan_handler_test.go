@@ -50,7 +50,7 @@ func TestCreateLoan(t *testing.T) {
 
 		assert.Equal(t, http.StatusOK, w.Code)
 
-		var response LoanResponse
+		var response LoanResult
 		json.Unmarshal(w.Body.Bytes(), &response)
 		assert.Equal(t, "APP-123456", response.ApplicationID)
 		assert.Equal(t, true, response.Eligible)
