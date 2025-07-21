@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: loan_app_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: loan_app
+      POSTGRES_USER: loan_user
+      POSTGRES_PASSWORD: loan_password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+      TZ: Asia/Bangkok
+      PGTZ: Asia/Bangkok
+    ports:
+      - "30050:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - loan_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loan_user -d loan_app"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: loan_app_backend
+    restart: unless-stopped
+    environment:
+      - PORT=${PORT}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=loan_app
+      - DB_USER=loan_user
+      - DB_PASSWORD=loan_password
+      - DB_SSLMODE=disable
+      - PUBLIC_FRONTEND_URL=${PUBLIC_FRONTEND_URL}
+      - PUBLIC_FRONTEND_PORT=${PUBLIC_FRONTEND_PORT}
+    ports:
+      - "30090:30090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - loan_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  loan_network:
+    driver: bridge
