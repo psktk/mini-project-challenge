@@ -23,30 +23,6 @@ services:
       timeout: 5s
       retries: 5
 
-  backend:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: loan_app_backend
-    restart: unless-stopped
-    environment:
-      - PORT=${PORT}
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_NAME=loan_app
-      - DB_USER=loan_user
-      - DB_PASSWORD=loan_password
-      - DB_SSLMODE=disable
-      - PUBLIC_FRONTEND_URL=${PUBLIC_FRONTEND_URL}
-      - PUBLIC_FRONTEND_PORT=${PUBLIC_FRONTEND_PORT}
-    ports:
-      - "30090:30090"
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - loan_network
-
 volumes:
   postgres_data:
     driver: local
