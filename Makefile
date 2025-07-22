@@ -138,6 +138,11 @@ k8s-clean:
 	@kubectl delete -f deploy/database-pvc.yaml --ignore-not-found=true
 	@echo "Kubernetes resources cleaned!"
 
+.PHONY: k8s-redeploy
+k8s-redeploy:
+	@$(MAKE) k8s-clean
+	@$(MAKE) k8s-deploy
+
 # Backend commands
 .PHONY: bed-test-cov
 bed-test-cov:
