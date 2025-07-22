@@ -16,18 +16,19 @@ func (h *handler) CreateLoan(c *gin.Context) {
 		return
 	}
 
-	if err := req.validate(); err != nil {
-		c.JSON(http.StatusBadRequest, badRequest(err))
-		return
-	}
-
-	loc, _ := time.LoadLocation("Asia/Bangkok")
-	ts := time.Now().In(loc)
 	res := LoanResult{
 		ApplicationID: uuid.NewString(),
 		Eligible:      true,
 		Reason:        "Eligible under base rules",
 	}
+	if err := req.validate(); err != nil {
+		res.Eligible = false
+		res.Reason = err.Error()
+	}
+
+	loc, _ := time.LoadLocation("Asia/Bangkok")
+	ts := time.Now().In(loc)
+	res.Timestamp = ts.Format(time.RFC3339)
 
 	if err := h.storage.CreateLoan(c.Request.Context(), req.toRecord(res, ts)); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{

@@ -39,7 +39,7 @@ func TestCreateLoan(t *testing.T) {
 		assert.NotEmpty(t, res.Reason)
 	})
 
-	t.Run("should respond 400 when validation fails", func(t *testing.T) {
+	t.Run("should have reason when validation fails", func(t *testing.T) {
 		h := NewHandler(&mockCreateLoanStorage{})
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
@@ -57,12 +57,15 @@ func TestCreateLoan(t *testing.T) {
 
 		h.CreateLoan(c)
 
-		assert.Equal(t, http.StatusBadRequest, w.Code)
+		assert.Equal(t, http.StatusOK, w.Code)
 
-		var res Error
+		var res LoanResult
 		json.Unmarshal(w.Body.Bytes(), &res)
-		assert.Equal(t, "Invalid request body", res.Message)
+		assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
+		assert.False(t, res.Eligible)
 		assert.Equal(t, "Monthly income is insufficient", res.Reason)
+		assert.NotEmpty(t, res.Timestamp)
+		assert.True(t, strings.HasSuffix(res.Timestamp, "+07:00"))
 	})
 
 	t.Run("should respond 500 when storage error", func(t *testing.T) {
