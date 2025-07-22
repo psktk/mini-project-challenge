@@ -24,7 +24,13 @@ var (
 )
 
 func main() {
-	router := setupRouter()
+	db, err := setupDB()
+	if err != nil {
+		slog.Error("Failed to setup database", "error", err)
+		panic(fmt.Sprintf("Database setup failed: %v", err))
+	}
+
+	router := setupRouter(db)
 
 	srv := &http.Server{
 		Addr:    ":" + port,
@@ -59,7 +65,9 @@ func setupDB() (*sql.DB, error) {
 	return db, nil
 }
 
-func setupRouter() *gin.Engine {
+func setupRouter(db *sql.DB) *gin.Engine {
+	slog.Info("Setting up API routes...")
+
 	router := gin.Default()
 
 	config := cors.DefaultConfig()
@@ -68,17 +76,10 @@ func setupRouter() *gin.Engine {
 	config.AllowHeaders = []string{"Origin", "Content-Type", "Accept", "Authorization"}
 	router.Use(cors.New(config))
 
-	h := app.NewHandler()
-
-	router.GET("/health", h.HealthCheck)
-
-	db, err := setupDB()
-	if err != nil {
-		slog.Error("Failed to setup database", "error", err)
-		panic(fmt.Sprintf("Database setup failed: %v", err))
+	{
+		h := app.NewHandler()
+		router.GET("/health", h.HealthCheck)
 	}
-
-	slog.Info("Database setup completed, setting up API routes...")
 
 	// API v1 routes
 	v1 := router.Group("/api/v1")
