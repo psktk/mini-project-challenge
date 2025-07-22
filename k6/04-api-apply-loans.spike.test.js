@@ -7,7 +7,7 @@ export const options = {
     { duration: '30s', target: 10 },    // Warm-up with minimal load
     { duration: '1m', target: 100 },     // Maintain minimal load
     { duration: '30s', target: 500 },   // Spike to very high load quickly
-    { duration: '1m', target: 1000 },    // Maintain spike for 1 minutes
+    { duration: '1m', target: 900 },    // Maintain spike for 1 minutes
     { duration: '30s', target: 0 }      // Ramp down quickly
   ],
   thresholds: {

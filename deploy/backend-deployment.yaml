@@ -5,7 +5,7 @@ metadata:
   labels:
     app: backend
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: backend
@@ -39,6 +39,8 @@ spec:
               value: "loan_app"
             - name: DB_SSLMODE
               value: "disable"
+            - name: GOMAXPROCS
+              value: "1"
           livenessProbe:
             httpGet:
               path: /health
@@ -53,8 +55,8 @@ spec:
             periodSeconds: 10
           resources:
             requests:
+              cpu: "750m"
               memory: "128Mi"
-              cpu: "150m"
             limits:
+              cpu: "1"
               memory: "256Mi"
-              cpu: "300m"
