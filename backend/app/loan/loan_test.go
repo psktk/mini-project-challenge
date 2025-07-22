@@ -8,6 +8,65 @@ import (
 )
 
 func TestLoanRequest(t *testing.T) {
+	t.Run("validate: should return error for invalid monthly income", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 9999.99,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           30,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Monthly income is insufficient", err.Error())
+	})
+
+	t.Run("validate: should return error for invalid age", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           18,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Age not in range (must be between 20-60)", err.Error())
+	})
+
+	t.Run("validate: should return error for unsupported loan purpose", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000,
+			LoanPurpose:   "business",
+			Age:           30,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Business loans not supported", err.Error())
+	})
+
+	t.Run("validate: should return error for loan amount exceeding limit", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    200000,
+			LoanPurpose:   "personal",
+			Age:           30,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Loan amount cannot exceed 12 months of income", err.Error())
+	})
+
+	t.Run("validate: should pass for valid request", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           30,
+		}.validate()
+
+		assert.Nil(t, err)
+	})
+
 	t.Run("toRecord: should return LoanRecord with correct values", func(t *testing.T) {
 		req := LoanRequest{
 			FullName:      "John Doe",

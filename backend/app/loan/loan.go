@@ -19,6 +19,22 @@ type LoanResult struct {
 	Timestamp     string `json:"timestamp"`
 }
 
+func (l LoanRequest) validate() error {
+	if err := validateMonthlyIncome(l.MonthlyIncome); err != nil {
+		return err
+	}
+	if err := validateAge(l.Age); err != nil {
+		return err
+	}
+	if err := validateLoanPurpose(l.LoanPurpose); err != nil {
+		return err
+	}
+	if err := validateLoanAmount(l.LoanAmount, l.MonthlyIncome); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (l LoanRequest) toRecord(r LoanResult, t time.Time) LoanRecord {
 	return LoanRecord{
 		ApplicationID: r.ApplicationID,
