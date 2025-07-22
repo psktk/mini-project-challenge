@@ -18,6 +18,42 @@ func TestBadRequest(t *testing.T) {
 }
 
 func TestLoanRequest(t *testing.T) {
+	t.Run("validateRequiredFields: should return error for missing fields", func(t *testing.T) {
+		err := LoanRequest{}.validateRequiredFields()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "missing required fields: fullName, monthlyIncome, loanAmount, loanPurpose, age, phoneNumber, email", err.Error())
+	})
+
+	t.Run("validateRequiredFields: should pass for all fields present", func(t *testing.T) {
+		err := LoanRequest{
+			FullName:      "John Doe",
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000.0,
+			LoanPurpose:   "personal",
+			Age:           30,
+			PhoneNumber:   "0812345678",
+			Email:         "john@example.com",
+		}.validateRequiredFields()
+
+		assert.Nil(t, err)
+	})
+
+	t.Run("validate: should return error for some missing required fields", func(t *testing.T) {
+		err := LoanRequest{
+			FullName:      "",
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000.0,
+			LoanPurpose:   "",
+			Age:           30,
+			PhoneNumber:   "",
+			Email:         "",
+		}.validateRequiredFields()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "missing required fields: fullName, loanPurpose, phoneNumber, email", err.Error())
+	})
+
 	t.Run("validate: should return error for invalid monthly income", func(t *testing.T) {
 		err := LoanRequest{
 			MonthlyIncome: 9999.99,

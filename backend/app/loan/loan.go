@@ -1,6 +1,10 @@
 package loan
 
-import "time"
+import (
+	"errors"
+	"strings"
+	"time"
+)
 
 type Error struct {
 	Message string `json:"message"`
@@ -29,6 +33,38 @@ type LoanResult struct {
 	Eligible      bool   `json:"eligible"`
 	Reason        string `json:"reason"`
 	Timestamp     string `json:"timestamp"`
+}
+
+func (l LoanRequest) validateRequiredFields() error {
+	missingFields := []string{}
+
+	if l.FullName == "" {
+		missingFields = append(missingFields, "fullName")
+	}
+	if l.MonthlyIncome <= 0 {
+		missingFields = append(missingFields, "monthlyIncome")
+	}
+	if l.LoanAmount <= 0 {
+		missingFields = append(missingFields, "loanAmount")
+	}
+	if l.LoanPurpose == "" {
+		missingFields = append(missingFields, "loanPurpose")
+	}
+	if l.Age <= 0 {
+		missingFields = append(missingFields, "age")
+	}
+	if l.PhoneNumber == "" {
+		missingFields = append(missingFields, "phoneNumber")
+	}
+	if l.Email == "" {
+		missingFields = append(missingFields, "email")
+	}
+
+	if len(missingFields) > 0 {
+		return errors.New("missing required fields: " + strings.Join(missingFields, ", "))
+	}
+
+	return nil
 }
 
 func (l LoanRequest) validate() error {
