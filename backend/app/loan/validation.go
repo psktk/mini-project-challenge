@@ -15,3 +15,10 @@ func validateAge(age int) error {
 	}
 	return nil
 }
+
+func validateLoanPurpose(purpose string) error {
+	if purpose == "business" {
+		return errors.New("Business loans not supported")
+	}
+	return nil
+}

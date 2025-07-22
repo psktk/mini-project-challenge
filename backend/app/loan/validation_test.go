@@ -117,3 +117,42 @@ func TestValidateAge(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateLoanPurpose(t *testing.T) {
+	testCases := []struct {
+		name         string
+		purpose      string
+		expectError  bool
+		errorMessage string
+	}{
+		{
+			name:        "Valid purpose - personal loan",
+			purpose:     "personal",
+			expectError: false,
+		},
+		{
+			name:        "Valid purpose - home improvement",
+			purpose:     "home improvement",
+			expectError: false,
+		},
+		{
+			name:         "Invalid purpose - business loan",
+			purpose:      "business",
+			expectError:  true,
+			errorMessage: "Business loans not supported",
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := validateLoanPurpose(tc.purpose)
+
+			if tc.expectError {
+				assert.Error(t, err)
+				assert.Equal(t, tc.errorMessage, err.Error())
+			} else {
+				assert.NoError(t, err)
+			}
+		})
+	}
+}
