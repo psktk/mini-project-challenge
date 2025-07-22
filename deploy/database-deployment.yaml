@@ -17,6 +17,17 @@ spec:
       containers:
         - name: postgres
           image: postgres:latest
+          args:
+            - "-c"
+            - "max_connections=1000"
+            - "-c"
+            - "shared_buffers=2GB"
+            - "-c"
+            - "effective_cache_size=3GB"
+            - "-c"
+            - "work_mem=16MB"
+            - "-c"
+            - "maintenance_work_mem=512MB"
           ports:
             - containerPort: 5432
           env:
@@ -32,15 +43,6 @@ spec:
               value: "Asia/Bangkok"
             - name: PGTZ
               value: "Asia/Bangkok"
-            # PostgreSQL performance tuning (conservative for local k8s)
-            - name: POSTGRES_SHARED_BUFFERS
-              value: "128MB"
-            - name: POSTGRES_EFFECTIVE_CACHE_SIZE
-              value: "256MB"
-            - name: POSTGRES_WORK_MEM
-              value: "2MB"
-            - name: POSTGRES_MAINTENANCE_WORK_MEM
-              value: "32MB"
           livenessProbe:
             exec:
               command:
@@ -72,11 +74,11 @@ spec:
               mountPath: /docker-entrypoint-initdb.d
           resources:
             requests:
-              memory: "256Mi"
-              cpu: "250m"
+              cpu: "1"
+              memory: "2Gi"
             limits:
-              memory: "512Mi"
-              cpu: "500m"
+              cpu: "2"
+              memory: "4Gi"
       volumes:
         - name: postgres-storage
           persistentVolumeClaim:
