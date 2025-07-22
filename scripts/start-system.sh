@@ -4,4 +4,8 @@ set -euo pipefail
 
 echo "🚀 Starting ArisePreQ Loan Pre-Qualification System"
 
-echo "TODO: fix me - start whole application so that can run load test k6 against it"
+make docker-build
+make k8s-clean
+make k8s-deploy
+
+echo "✅ Deployment complete. System is now running."
