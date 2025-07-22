@@ -3,6 +3,7 @@ package loan
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -69,7 +70,7 @@ func TestCreateLoan(t *testing.T) {
 	})
 
 	t.Run("should respond 500 when storage error", func(t *testing.T) {
-		h := NewHandler(&mockCreateLoanStorage{err: assert.AnError})
+		h := NewHandler(&mockCreateLoanStorage{err: errors.New("storage error")})
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
 
@@ -87,6 +88,11 @@ func TestCreateLoan(t *testing.T) {
 		h.CreateLoan(c)
 
 		assert.Equal(t, http.StatusInternalServerError, w.Code)
+
+		var res Error
+		json.Unmarshal(w.Body.Bytes(), &res)
+		assert.Equal(t, "Internal server error", res.Message)
+		assert.Equal(t, "storage error", res.Reason)
 	})
 
 	t.Run("success", func(t *testing.T) {
