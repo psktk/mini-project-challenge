@@ -19,10 +19,6 @@ import (
 	"gitdev.devops.krungthai.com/mini-project-challenge/team049/app/loan"
 )
 
-var (
-	port = os.Getenv("PORT")
-)
-
 func main() {
 	db, err := setupDB()
 	if err != nil {
@@ -33,7 +29,7 @@ func main() {
 	router := setupRouter(db)
 
 	srv := &http.Server{
-		Addr:    ":" + port,
+		Addr:    ":" + os.Getenv("PORT"),
 		Handler: router,
 	}
 
@@ -110,7 +106,7 @@ func setupGracefulShutdown(srv *http.Server) {
 }
 
 func startServer(srv *http.Server) {
-	slog.Info("Server starting on port " + port + "...")
+	slog.Info("Server starting on port " + os.Getenv("PORT") + "...")
 	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		slog.Info(fmt.Sprintf("Error starting server: %v", err))
 	}
