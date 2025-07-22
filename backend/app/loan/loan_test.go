@@ -1,11 +1,21 @@
 package loan
 
 import (
+	"errors"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
 )
+
+func TestBadRequest(t *testing.T) {
+	t.Run("should return correct error response", func(t *testing.T) {
+		e := badRequest(errors.New("test error"))
+
+		assert.Equal(t, "Invalid request body", e.Message)
+		assert.Equal(t, "test error", e.Reason)
+	})
+}
 
 func TestLoanRequest(t *testing.T) {
 	t.Run("validate: should return error for invalid monthly income", func(t *testing.T) {

@@ -7,6 +7,13 @@ type Error struct {
 	Reason  string `json:"reason"`
 }
 
+func badRequest(err error) Error {
+	return Error{
+		Message: "Invalid request body",
+		Reason:  err.Error(),
+	}
+}
+
 type LoanRequest struct {
 	FullName      string  `json:"fullName" binding:"required,min=2,max=100"`
 	MonthlyIncome float64 `json:"monthlyIncome" binding:"required,min=5000,max=5000000"`
