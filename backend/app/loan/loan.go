@@ -1,5 +1,17 @@
 package loan
 
+import "time"
+
+var bkk *time.Location
+
+func init() {
+	var err error
+	bkk, err = time.LoadLocation("Asia/Bangkok")
+	if err != nil {
+		panic("Failed to load Asia/Bangkok timezone: " + err.Error())
+	}
+}
+
 type Error struct {
 	Message string `json:"message"`
 	Reason  string `json:"reason"`

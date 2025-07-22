@@ -26,9 +26,7 @@ func (h *handler) CreateLoan(c *gin.Context) {
 		res.Reason = err.Error()
 	}
 
-	loc, _ := time.LoadLocation("Asia/Bangkok")
-	ts := time.Now().In(loc)
-	res.Timestamp = ts.Format(time.RFC3339)
+	ts := time.Now().In(bkk)
 
 	if err := h.storage.CreateLoan(c.Request.Context(), req.toRecord(res, ts)); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
