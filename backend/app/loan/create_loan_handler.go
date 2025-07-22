@@ -12,17 +12,17 @@ func (h *handler) CreateLoan(c *gin.Context) {
 	var req LoanRequest
 
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
-			"error":   "Invalid request data",
-			"details": err.Error(),
+		c.JSON(http.StatusBadRequest, Error{
+			Message: "Invalid request body",
+			Reason:  err.Error(),
 		})
 		return
 	}
 
 	if err := req.validate(); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
-			"error":   "Validation failed",
-			"details": err.Error(),
+		c.JSON(http.StatusBadRequest, Error{
+			Message: "Invalid request body",
+			Reason:  err.Error(),
 		})
 		return
 	}

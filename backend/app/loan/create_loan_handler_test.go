@@ -33,10 +33,10 @@ func TestCreateLoan(t *testing.T) {
 
 		assert.Equal(t, http.StatusBadRequest, w.Code)
 
-		var response map[string]interface{}
-		json.Unmarshal(w.Body.Bytes(), &response)
-		assert.Equal(t, "Invalid request data", response["error"])
-		assert.Contains(t, response, "details")
+		var res Error
+		json.Unmarshal(w.Body.Bytes(), &res)
+		assert.Equal(t, "Invalid request body", res.Message)
+		assert.NotEmpty(t, res.Reason)
 	})
 
 	t.Run("should respond 400 when validation fails", func(t *testing.T) {
@@ -59,11 +59,10 @@ func TestCreateLoan(t *testing.T) {
 
 		assert.Equal(t, http.StatusBadRequest, w.Code)
 
-		var response map[string]interface{}
-		json.Unmarshal(w.Body.Bytes(), &response)
-		assert.Equal(t, "Validation failed", response["error"])
-		assert.Contains(t, response, "details")
-		assert.Equal(t, "Monthly income is insufficient", response["details"])
+		var res Error
+		json.Unmarshal(w.Body.Bytes(), &res)
+		assert.Equal(t, "Invalid request body", res.Message)
+		assert.Equal(t, "Monthly income is insufficient", res.Reason)
 	})
 
 	t.Run("should respond 500 when storage error", func(t *testing.T) {

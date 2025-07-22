@@ -2,6 +2,11 @@ package loan
 
 import "time"
 
+type Error struct {
+	Message string `json:"message"`
+	Reason  string `json:"reason"`
+}
+
 type LoanRequest struct {
 	FullName      string  `json:"fullName" binding:"required,min=2,max=100"`
 	MonthlyIncome float64 `json:"monthlyIncome" binding:"required,min=5000,max=5000000"`
