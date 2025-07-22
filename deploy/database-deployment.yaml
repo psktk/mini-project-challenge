@@ -32,6 +32,15 @@ spec:
               value: "Asia/Bangkok"
             - name: PGTZ
               value: "Asia/Bangkok"
+            # PostgreSQL performance tuning (conservative for local k8s)
+            - name: POSTGRES_SHARED_BUFFERS
+              value: "128MB"
+            - name: POSTGRES_EFFECTIVE_CACHE_SIZE
+              value: "256MB"
+            - name: POSTGRES_WORK_MEM
+              value: "2MB"
+            - name: POSTGRES_MAINTENANCE_WORK_MEM
+              value: "32MB"
           livenessProbe:
             exec:
               command:
