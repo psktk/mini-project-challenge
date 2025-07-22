@@ -19,7 +19,7 @@ type storager interface {
 }
 
 func (s *storage) CreateLoan(ctx context.Context, l LoanRecord) error {
-	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 
 	_, err := s.db.ExecContext(ctx, `
