@@ -156,3 +156,46 @@ func TestValidateLoanPurpose(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateLoanAmount(t *testing.T) {
+	testCases := []struct {
+		name          string
+		loanAmount    float64
+		monthlyIncome float64
+		expectError   bool
+		errorMessage  string
+	}{
+		{
+			name:          "Valid loan amount - exactly 12 months of income",
+			loanAmount:    120000.0,
+			monthlyIncome: 10000.0,
+			expectError:   false,
+		},
+		{
+			name:          "Valid loan amount - less than 12 months of income",
+			loanAmount:    100000.0,
+			monthlyIncome: 10000.0,
+			expectError:   false,
+		},
+		{
+			name:          "Invalid loan amount - more than 12 months of income",
+			loanAmount:    130000.0,
+			monthlyIncome: 10000.0,
+			expectError:   true,
+			errorMessage:  "Loan amount cannot exceed 12 months of income",
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := validateLoanAmount(tc.loanAmount, tc.monthlyIncome)
+
+			if tc.expectError {
+				assert.Error(t, err)
+				assert.Equal(t, tc.errorMessage, err.Error())
+			} else {
+				assert.NoError(t, err)
+			}
+		})
+	}
+}

@@ -22,3 +22,10 @@ func validateLoanPurpose(purpose string) error {
 	}
 	return nil
 }
+
+func validateLoanAmount(loan, income float64) error {
+	if loan > 12*income {
+		return errors.New("Loan amount cannot exceed 12 months of income")
+	}
+	return nil
+}
