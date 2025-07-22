@@ -16,6 +16,32 @@ start:
 	@echo "Starting ArisePreQ system..."
 	@./scripts/start-system.sh
 
+.PHONY: docker-check
+docker-check:
+	@echo "🔍 Checking Docker setup..."
+	@echo "Docker contexts:"
+	@docker context ls
+	@echo ""
+	@echo "Current Docker context:"
+	@docker context show
+	@echo ""
+	@echo "Testing Docker connection..."
+	@docker info > /dev/null 2>&1 && echo "✅ Docker is working!" || echo "❌ Docker is not working"
+
+.PHONY: start-db
+start-db:
+	@echo "Starting PostgreSQL database..."
+	@$(MAKE) docker-check
+	@cd backend && docker-compose up -d postgres
+	@echo "Waiting for PostgreSQL to be ready..."
+	@sleep 5
+	@cd backend && docker-compose exec postgres pg_isready -U loan_user -d loan_app || (echo "Database not ready, waiting..." && sleep 10)
+
+.PHONY: stop-db
+stop-db:
+	@echo "Stopping PostgreSQL database..."
+	@cd backend && docker-compose down
+
 # Start local development
 .PHONY: start-local
 start-local:
@@ -23,8 +49,9 @@ start-local:
 	@echo "Checking dependencies..."
 	@cd backend && go mod download
 	@cd frontend && npm install
+	@$(MAKE) start-db
 	@echo "Starting backend and frontend (use Ctrl+C to stop)..."
-	@trap 'kill %1 %2 2>/dev/null; exit' INT; \
+	@trap 'make stop-db; kill %1 %2 2>/dev/null; exit' INT; \
 	(cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && go run .) & \
 	sleep 3 && \
 	(cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm run dev) & \
@@ -65,6 +92,7 @@ clean:
 	@rm -rf frontend/.next frontend/out
 	@rm -rf frontend/coverage
 	@rm -rf e2e/test-results e2e/playwright-report
+	@$(MAKE) stop-db
 	@echo "Build artifacts cleaned!"
 
 # Build Docker images
@@ -130,18 +158,21 @@ e2e:
 	@echo "🔴 Killing any existing backend and frontend processes..."
 	@$(MAKE) stop-local
 	@echo ""
-	@echo "🚀 Step 1/4: Building applications..."
+	@echo "🚀 Step 1/5: Building applications..."
 	@$(MAKE) build
 	@echo ""
-	@echo "🚀 Step 2/4: Starting backend service..."
+	@echo "🚀 Step 2/5: Starting PostgreSQL database..."
+	@$(MAKE) start-db
+	@echo ""
+	@echo "🚀 Step 3/5: Starting backend service..."
 	@cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && ./main &
 	@sleep 3
 	@echo ""
-	@echo "🚀 Step 3/4: Starting frontend service..."
+	@echo "🚀 Step 4/5: Starting frontend service..."
 	@cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm start &
 	@sleep 5
 	@echo ""
-	@echo "🚀 Step 4/4: Running Playwright tests..."
+	@echo "🚀 Step 5/5: Running Playwright tests..."
 	@cd e2e && npm install && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm test; \
 	TEST_RESULT=$$?; \
 	if [ $$TEST_RESULT -eq 0 ]; then echo "✅ E2E tests passed!"; else echo "❌ E2E tests failed!"; fi; \
