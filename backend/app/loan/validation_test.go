@@ -67,3 +67,53 @@ func TestValidateMonthlyIncome(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateAge(t *testing.T) {
+	testCases := []struct {
+		name         string
+		age          int
+		expectError  bool
+		errorMessage string
+	}{
+		{
+			name:        "Valid age - exactly at minimum",
+			age:         20,
+			expectError: false,
+		},
+		{
+			name:        "Valid age - exactly at maximum",
+			age:         60,
+			expectError: false,
+		},
+		{
+			name:        "Valid age - within range",
+			age:         30,
+			expectError: false,
+		},
+		{
+			name:         "Invalid age - below minimum",
+			age:          19,
+			expectError:  true,
+			errorMessage: "Age not in range (must be between 20-60)",
+		},
+		{
+			name:         "Invalid age - above maximum",
+			age:          61,
+			expectError:  true,
+			errorMessage: "Age not in range (must be between 20-60)",
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := validateAge(tc.age)
+
+			if tc.expectError {
+				assert.Error(t, err)
+				assert.Equal(t, tc.errorMessage, err.Error())
+			} else {
+				assert.NoError(t, err)
+			}
+		})
+	}
+}
