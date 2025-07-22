@@ -3,6 +3,7 @@ package loan
 import (
 	"context"
 	"database/sql"
+	"time"
 )
 
 type storage struct {
@@ -18,6 +19,9 @@ type storager interface {
 }
 
 func (s *storage) CreateLoan(ctx context.Context, l LoanRecord) error {
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+
 	_, err := s.db.ExecContext(ctx, `
 		INSERT INTO loans (application_id, full_name, monthly_income, loan_amount,
 			loan_purpose, age, phone_number, email, eligible, reason, timestamp)
