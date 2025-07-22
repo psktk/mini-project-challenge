@@ -7,13 +7,13 @@ import (
 )
 
 type LoanRequest struct {
-	FullName      string  `json:"fullName" binding:"required,min=2,max=100"`
-	MonthlyIncome float64 `json:"monthlyIncome" binding:"required,min=5000,max=5000000"`
-	LoanAmount    float64 `json:"loanAmount" binding:"required,min=1000,max=5000000"`
-	LoanPurpose   string  `json:"loanPurpose" binding:"required"`
-	Age           int     `json:"age" binding:"required,min=1"`
-	PhoneNumber   string  `json:"phoneNumber" binding:"required,len=10"`
-	Email         string  `json:"email" binding:"required,email"`
+	FullName      string  `json:"fullName" binding:"min=2,max=100"`
+	MonthlyIncome float64 `json:"monthlyIncome" binding:"min=5000,max=5000000"`
+	LoanAmount    float64 `json:"loanAmount" binding:"min=1000,max=5000000"`
+	LoanPurpose   string  `json:"loanPurpose"`
+	Age           int     `json:"age" binding:"min=1"`
+	PhoneNumber   string  `json:"phoneNumber" binding:"len=10"`
+	Email         string  `json:"email" binding:"email"`
 }
 
 func (l LoanRequest) validateRequiredFields() error {
