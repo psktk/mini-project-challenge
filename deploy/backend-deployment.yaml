@@ -27,6 +27,18 @@ spec:
               value: "http://localhost"
             - name: PUBLIC_FRONTEND_PORT
               value: "30080"
+            - name: DB_HOST
+              value: "database-service"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USER
+              value: "loan_user"
+            - name: DB_PASSWORD
+              value: "loan_password"
+            - name: DB_NAME
+              value: "loan_app"
+            - name: DB_SSLMODE
+              value: "disable"
           livenessProbe:
             httpGet:
               path: /health
