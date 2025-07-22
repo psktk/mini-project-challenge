@@ -19,6 +19,14 @@ func (h *handler) CreateLoan(c *gin.Context) {
 		return
 	}
 
+	if err := req.validate(); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "Validation failed",
+			"details": err.Error(),
+		})
+		return
+	}
+
 	loc, _ := time.LoadLocation("Asia/Bangkok")
 	ts := time.Now().In(loc)
 	res := LoanResult{

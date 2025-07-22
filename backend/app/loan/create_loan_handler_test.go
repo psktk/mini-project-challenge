@@ -39,6 +39,33 @@ func TestCreateLoan(t *testing.T) {
 		assert.Contains(t, response, "details")
 	})
 
+	t.Run("should respond 400 when validation fails", func(t *testing.T) {
+		h := NewHandler(&mockCreateLoanStorage{})
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+
+		c.Request, _ = http.NewRequest("POST", "/api/v1/loans", strings.NewReader(`{
+			"fullName": "John Doe",
+			"monthlyIncome": 9999.99,
+			"loanAmount": 100000,
+			"loanPurpose": "personal",
+			"age": 30,
+			"phoneNumber": "0812345678",
+			"email": "john@example.com"
+		}`))
+		c.Request.Header.Set("Content-Type", "application/json")
+
+		h.CreateLoan(c)
+
+		assert.Equal(t, http.StatusBadRequest, w.Code)
+
+		var response map[string]interface{}
+		json.Unmarshal(w.Body.Bytes(), &response)
+		assert.Equal(t, "Validation failed", response["error"])
+		assert.Contains(t, response, "details")
+		assert.Equal(t, "Monthly income is insufficient", response["details"])
+	})
+
 	t.Run("should respond 500 when storage error", func(t *testing.T) {
 		h := NewHandler(&mockCreateLoanStorage{err: assert.AnError})
 		w := httptest.NewRecorder()
