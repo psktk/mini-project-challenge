@@ -31,8 +31,8 @@ func main() {
 	srv := &http.Server{
 		Addr:           ":" + os.Getenv("PORT"),
 		Handler:        router,
-		ReadTimeout:    30 * time.Second, // Increased for spike load
-		WriteTimeout:   30 * time.Second, // Increased for spike load
+		ReadTimeout:    10 * time.Second,
+		WriteTimeout:   10 * time.Second,
 		IdleTimeout:    120 * time.Second,
 		MaxHeaderBytes: 1 << 20, // 1 MB
 	}
