@@ -1,0 +1,138 @@
+package loan
+
+import (
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+)
+
+func TestLoanRequest(t *testing.T) {
+	t.Run("validateRequiredFields: should return error for missing fields", func(t *testing.T) {
+		err := LoanRequest{}.validateRequiredFields()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "missing required fields: fullName, monthlyIncome, loanAmount, loanPurpose, age, phoneNumber, email", err.Error())
+	})
+
+	t.Run("validateRequiredFields: should pass for all fields present", func(t *testing.T) {
+		err := LoanRequest{
+			FullName:      "John Doe",
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000.0,
+			LoanPurpose:   "personal",
+			Age:           30,
+			PhoneNumber:   "0812345678",
+			Email:         "john@example.com",
+		}.validateRequiredFields()
+
+		assert.Nil(t, err)
+	})
+
+	t.Run("validateRequiredFields: should return error for some missing required fields", func(t *testing.T) {
+		err := LoanRequest{
+			FullName:      "",
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000.0,
+			LoanPurpose:   "",
+			Age:           30,
+			PhoneNumber:   "",
+			Email:         "",
+		}.validateRequiredFields()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "missing required fields: fullName, loanPurpose, phoneNumber, email", err.Error())
+	})
+
+	t.Run("validate: should return error for invalid monthly income", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 9999.99,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           30,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Monthly income is insufficient", err.Error())
+	})
+
+	t.Run("validate: should return error for invalid age", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           18,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Age not in range (must be between 20-60)", err.Error())
+	})
+
+	t.Run("validate: should return error for unsupported loan purpose", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000,
+			LoanPurpose:   "business",
+			Age:           30,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Business loans not supported", err.Error())
+	})
+
+	t.Run("validate: should return error for loan amount exceeding limit", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    200000,
+			LoanPurpose:   "personal",
+			Age:           30,
+		}.validate()
+
+		assert.NotNil(t, err)
+		assert.Equal(t, "Loan amount cannot exceed 12 months of income", err.Error())
+	})
+
+	t.Run("validate: should pass for valid request", func(t *testing.T) {
+		err := LoanRequest{
+			MonthlyIncome: 15000.0,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           30,
+		}.validate()
+
+		assert.Nil(t, err)
+	})
+
+	t.Run("toRecord: should return LoanRecord with correct values", func(t *testing.T) {
+		req := LoanRequest{
+			FullName:      "John Doe",
+			MonthlyIncome: 50000,
+			LoanAmount:    100000,
+			LoanPurpose:   "personal",
+			Age:           30,
+			PhoneNumber:   "0812345678",
+			Email:         "john@example.com",
+		}
+		res := LoanResult{
+			ApplicationID: "APP-123456",
+			Eligible:      true,
+			Reason:        "Eligible under base rules",
+			Timestamp:     "2023-10-15T15:04:05+07:00",
+		}
+		ts := time.Date(2023, 10, 15, 15, 4, 5, 0, time.FixedZone("Asia/Bangkok", 7*60*60))
+
+		record := req.toRecord(res, ts)
+
+		assert.Equal(t, "APP-123456", record.ApplicationID)
+		assert.Equal(t, "John Doe", record.FullName)
+		assert.Equal(t, float64(50000), record.MonthlyIncome)
+		assert.Equal(t, float64(100000), record.LoanAmount)
+		assert.Equal(t, "personal", record.LoanPurpose)
+		assert.Equal(t, 30, record.Age)
+		assert.Equal(t, "0812345678", record.PhoneNumber)
+		assert.Equal(t, "john@example.com", record.Email)
+		assert.Equal(t, true, record.Eligible)
+		assert.Equal(t, "Eligible under base rules", record.Reason)
+		assert.Equal(t, ts, record.Timestamp)
+	})
+}
