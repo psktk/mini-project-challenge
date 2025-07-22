@@ -31,8 +31,8 @@ func main() {
 	srv := &http.Server{
 		Addr:           ":" + os.Getenv("PORT"),
 		Handler:        router,
-		ReadTimeout:    10 * time.Second,
-		WriteTimeout:   10 * time.Second,
+		ReadTimeout:    30 * time.Second, // Increased for spike load
+		WriteTimeout:   30 * time.Second, // Increased for spike load
 		IdleTimeout:    120 * time.Second,
 		MaxHeaderBytes: 1 << 20, // 1 MB
 	}
@@ -64,10 +64,12 @@ func setupDB() (*sql.DB, error) {
 		return nil, fmt.Errorf("failed to open database: %w", err)
 	}
 
-	// Configure connection pool for better performance
-	db.SetMaxOpenConns(15)                  // Slightly less than max concurrent users
-	db.SetMaxIdleConns(5)                   // Fewer idle connections
-	db.SetConnMaxLifetime(10 * time.Minute) // Longer lifetime to reduce churn
+	// Configure connection pool for spike load performance
+	// With 5 replicas, each handling ~200 concurrent users during spike
+	db.SetMaxOpenConns(25)                  // Increased for spike load (25 per replica)
+	db.SetMaxIdleConns(10)                  // More idle connections for quick reuse
+	db.SetConnMaxLifetime(15 * time.Minute) // Longer lifetime to reduce connection churn
+	db.SetConnMaxIdleTime(5 * time.Minute)  // Close idle connections after 5 minutes
 
 	if err := db.Ping(); err != nil {
 		return nil, fmt.Errorf("failed to ping database: %w", err)
@@ -83,12 +85,20 @@ func setupRouter(db *sql.DB) *gin.Engine {
 
 	// Set Gin to release mode for better performance
 	gin.SetMode(gin.ReleaseMode)
-	router := gin.Default()
 
+	// Create router with optimized settings for high load
+	router := gin.New()
+
+	// Add minimal middleware for performance
+	router.Use(gin.Recovery())
+
+	// Optimized CORS configuration
 	config := cors.DefaultConfig()
 	config.AllowOrigins = []string{os.Getenv("PUBLIC_FRONTEND_URL") + ":" + os.Getenv("PUBLIC_FRONTEND_PORT")} // Allow frontend origin
 	config.AllowMethods = []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"}
 	config.AllowHeaders = []string{"Origin", "Content-Type", "Accept", "Authorization"}
+	config.AllowCredentials = false // Disable for better performance if not needed
+	config.MaxAge = 3600            // Cache preflight for 1 hour
 	router.Use(cors.New(config))
 
 	{
