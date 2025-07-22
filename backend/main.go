@@ -81,6 +81,8 @@ func setupDB() (*sql.DB, error) {
 func setupRouter(db *sql.DB) *gin.Engine {
 	slog.Info("Setting up API routes...")
 
+	// Set Gin to release mode for better performance
+	gin.SetMode(gin.ReleaseMode)
 	router := gin.Default()
 
 	config := cors.DefaultConfig()
