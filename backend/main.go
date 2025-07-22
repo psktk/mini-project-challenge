@@ -64,8 +64,8 @@ func setupDB() (*sql.DB, error) {
 		return nil, fmt.Errorf("failed to open database: %w", err)
 	}
 
-	db.SetMaxOpenConns(200)                 // Increased for spike load
-	db.SetMaxIdleConns(100)                 // More idle connections for quick reuse
+	db.SetMaxOpenConns(500)                 // Increased for spike load
+	db.SetMaxIdleConns(250)                 // More idle connections for quick reuse
 	db.SetConnMaxLifetime(15 * time.Minute) // Longer lifetime to reduce connection churn
 	db.SetConnMaxIdleTime(5 * time.Minute)  // Close idle connections after 5 minutes
 
