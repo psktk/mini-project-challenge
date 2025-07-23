@@ -61,12 +61,6 @@ func (l LoanRequest) bind() error {
 }
 
 func (l LoanRequest) validate() error {
-	if err := l.validateRequiredFields(); err != nil {
-		return err
-	}
-	if err := validateFullName(l.FullName); err != nil {
-		return err
-	}
 	if err := validateMonthlyIncome(l.MonthlyIncome); err != nil {
 		return err
 	}

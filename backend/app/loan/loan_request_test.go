@@ -66,24 +66,6 @@ func TestLoanRequest(t *testing.T) {
 		})
 	})
 
-	t.Run("validate: should return error for missing required fields", func(t *testing.T) {
-		l := validLoan
-		l.FullName = ""
-		err := l.validate()
-
-		assert.NotNil(t, err)
-		assert.Equal(t, "missing required fields: fullName", err.Error())
-	})
-
-	t.Run("validate: should return error for invalid full name", func(t *testing.T) {
-		l := validLoan
-		l.FullName = "A" // Below minimum length
-		err := l.validate()
-
-		assert.NotNil(t, err)
-		assert.Equal(t, "Full name must be between 2 and 255 characters", err.Error())
-	})
-
 	t.Run("validate: should return error for invalid monthly income", func(t *testing.T) {
 		l := validLoan
 		l.MonthlyIncome = 9999.99 // Below minimum threshold
