@@ -18,29 +18,32 @@ func TestLoanRequest(t *testing.T) {
 		Email:         "john@example.com",
 	}
 
-	t.Run("bindRequiredFields: should return error for missing fields", func(t *testing.T) {
-		err := LoanRequest{}.bindRequiredFields()
+	t.Run("method bindRequiredFields", func(t *testing.T) {
 
-		assert.NotNil(t, err)
-		assert.Equal(t, "missing required fields: fullName, monthlyIncome, loanAmount, loanPurpose, age, phoneNumber, email", err.Error())
-	})
+		t.Run("should return error for missing fields", func(t *testing.T) {
+			err := LoanRequest{}.bindRequiredFields()
 
-	t.Run("bindRequiredFields: should pass for all fields present", func(t *testing.T) {
-		err := validLoan.bindRequiredFields()
+			assert.NotNil(t, err)
+			assert.Equal(t, "missing required fields: fullName, monthlyIncome, loanAmount, loanPurpose, age, phoneNumber, email", err.Error())
+		})
 
-		assert.Nil(t, err)
-	})
+		t.Run("should pass for all fields present", func(t *testing.T) {
+			err := validLoan.bindRequiredFields()
 
-	t.Run("bindRequiredFields: should return error for some missing required fields", func(t *testing.T) {
-		l := validLoan
-		l.FullName = ""
-		l.LoanPurpose = ""
-		l.PhoneNumber = ""
-		l.Email = ""
-		err := l.bindRequiredFields()
+			assert.Nil(t, err)
+		})
 
-		assert.NotNil(t, err)
-		assert.Equal(t, "missing required fields: fullName, loanPurpose, phoneNumber, email", err.Error())
+		t.Run("should return error for some missing required fields", func(t *testing.T) {
+			l := validLoan
+			l.FullName = ""
+			l.LoanPurpose = ""
+			l.PhoneNumber = ""
+			l.Email = ""
+			err := l.bindRequiredFields()
+
+			assert.NotNil(t, err)
+			assert.Equal(t, "missing required fields: fullName, loanPurpose, phoneNumber, email", err.Error())
+		})
 	})
 
 	t.Run("method bind", func(t *testing.T) {
