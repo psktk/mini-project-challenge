@@ -13,7 +13,7 @@ type LoanRequest struct {
 	MonthlyIncome float64 `json:"monthlyIncome"`
 	LoanAmount    float64 `json:"loanAmount"`
 	LoanPurpose   string  `json:"loanPurpose"`
-	Age           int     `json:"age" binding:"min=1"`
+	Age           int     `json:"age"`
 	PhoneNumber   string  `json:"phoneNumber" binding:"len=10"`
 	Email         string  `json:"email" binding:"email"`
 }
@@ -24,16 +24,16 @@ func (l LoanRequest) validateRequiredFields() error {
 	if l.FullName == "" {
 		missingFields = append(missingFields, "fullName")
 	}
-	if l.MonthlyIncome <= 0 {
+	if l.MonthlyIncome == 0 {
 		missingFields = append(missingFields, "monthlyIncome")
 	}
-	if l.LoanAmount <= 0 {
+	if l.LoanAmount == 0 {
 		missingFields = append(missingFields, "loanAmount")
 	}
 	if l.LoanPurpose == "" {
 		missingFields = append(missingFields, "loanPurpose")
 	}
-	if l.Age <= 0 {
+	if l.Age == 0 {
 		missingFields = append(missingFields, "age")
 	}
 	if l.PhoneNumber == "" {
@@ -64,6 +64,9 @@ func (l LoanRequest) bind() error {
 		return err
 	}
 	if err := bindLoanPurpose(l.LoanPurpose); err != nil {
+		return err
+	}
+	if err := bindAge(l.Age); err != nil {
 		return err
 	}
 	return nil

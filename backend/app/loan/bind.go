@@ -25,3 +25,10 @@ func bindLoanPurpose(purpose string) error {
 	}
 	return nil
 }
+
+func bindAge(age int) error {
+	if age < 0 {
+		return errors.New("Age must be a number more than 0")
+	}
+	return nil
+}

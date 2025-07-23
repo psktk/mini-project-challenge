@@ -70,3 +70,24 @@ func TestBindLoanPurpose(t *testing.T) {
 		}
 	}
 }
+
+func TestBindAge(t *testing.T) {
+	testCases := []struct {
+		age    int
+		errMsg string
+	}{
+		{-1, "Age must be a number more than 0"},
+		{1, ""},
+		{20, ""},
+		{60, ""},
+	}
+
+	for _, tc := range testCases {
+		err := bindAge(tc.age)
+		if tc.errMsg == "" {
+			assert.Nil(t, err)
+		} else {
+			assert.EqualError(t, err, tc.errMsg)
+		}
+	}
+}
