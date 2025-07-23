@@ -1,10 +1,56 @@
 package loan
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
+
+func TestValidateFullName(t *testing.T) {
+	testCases := []struct {
+		name         string
+		fullName     string
+		expectError  bool
+		errorMessage string
+	}{
+		{
+			name:        "Valid full name - minimum length",
+			fullName:    "A B",
+			expectError: false,
+		},
+		{
+			name:        "Valid full name - maximum length",
+			fullName:    strings.Repeat("A", 255),
+			expectError: false,
+		},
+		{
+			name:         "Invalid full name - below minimum length",
+			fullName:     "A",
+			expectError:  true,
+			errorMessage: "Full name must be between 2 and 255 characters",
+		},
+		{
+			name:         "Invalid full name - above maximum length",
+			fullName:     strings.Repeat("A", 256),
+			expectError:  true,
+			errorMessage: "Full name must be between 2 and 255 characters",
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := validateFullName(tc.fullName)
+
+			if tc.expectError {
+				assert.Error(t, err)
+				assert.Equal(t, tc.errorMessage, err.Error())
+			} else {
+				assert.NoError(t, err)
+			}
+		})
+	}
+}
 
 func TestValidateMonthlyIncome(t *testing.T) {
 	testCases := []struct {
