@@ -8,17 +8,16 @@ import (
 )
 
 func (h *handler) CreateLoan(c *gin.Context) {
-	var req LoanRequest
-
-	if err := c.ShouldBindJSON(&req); err != nil {
+	var l LoanRequest
+	if err := c.ShouldBindJSON(&l); err != nil {
 		c.JSON(http.StatusBadRequest, badRequest(err))
 		return
 	}
 
-	res := req.result()
+	res := l.result()
 	ts := time.Now().In(bkk)
 
-	if err := h.storage.CreateLoan(c.Request.Context(), req.toRecord(res, ts)); err != nil {
+	if err := h.storage.CreateLoan(c.Request.Context(), l.toRecord(res, ts)); err != nil {
 		c.JSON(http.StatusInternalServerError, Error{
 			Message: "Internal server error",
 			Reason:  err.Error(),
