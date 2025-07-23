@@ -1,4 +1,4 @@
-import LoanApplicationForm from '@/components/LoanApplicationForm'
+import LoanAppPage from '@/components/LoanAppPage'
 import { createLoan } from '@/lib/api/loans'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
@@ -8,7 +8,7 @@ import userEvent from '@testing-library/user-event'
 jest.mock('@/lib/api/loans')
 const mockSubmitLoanApplication = jest.fn()
 
-describe('LoanApplicationForm', () => {
+describe('LoanAppPage', () => {
   const renderWithQueryClient = (ui: React.ReactElement) => {
     const queryClient = new QueryClient()
     return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>)
@@ -20,7 +20,7 @@ describe('LoanApplicationForm', () => {
   })
 
   it('renders all form fields', () => {
-    renderWithQueryClient(<LoanApplicationForm />)
+    renderWithQueryClient(<LoanAppPage />)
 
     expect(screen.getByLabelText(/full name/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/monthly income/i)).toBeInTheDocument()
@@ -41,7 +41,7 @@ describe('LoanApplicationForm', () => {
       submittedAt: '2024-01-01T00:00:00Z',
     })
 
-    renderWithQueryClient(<LoanApplicationForm />)
+    renderWithQueryClient(<LoanAppPage />)
 
     // Fill out all fields with valid data
     await user.type(screen.getByLabelText(/full name/i), 'John Doe')
