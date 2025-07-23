@@ -158,11 +158,11 @@ e2e:
 .PHONY: test
 test:
 	@echo "Running all tests..."
-	@echo "1. Running backend tests..."
+	@echo "🧪 Running backend tests..."
 	@$(MAKE) bed-test
-	@echo "2. Running frontend tests..."
+	@echo "🧪 Running frontend tests..."
 	@$(MAKE) fed-test
-	@echo "3. Running e2e tests..."
+	@echo "🧪 Running e2e tests..."
 	@$(MAKE) e2e
 	@echo "✅ All tests completed!"
 
