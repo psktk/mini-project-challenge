@@ -8,6 +8,7 @@ import InputTel from './inputs/InputTel'
 import InputText from './inputs/InputText'
 import SelectInput from './inputs/SelectInput'
 import StatusMessage from './StatusMessage'
+import SubmitButton from './SubmitButton'
 import { useLoanApplicationForm } from './useLoanApplicationForm'
 
 export default function LoanApplicationForm() {
@@ -91,19 +92,8 @@ export default function LoanApplicationForm() {
           onChange={(value: string) => handleInputChange('email', value)}
           required
         />
-        {/* Submit Button */}
         <div className="pt-4">
-          <button
-            type="submit"
-            disabled={loading}
-            className={`w-full rounded-md px-4 py-3 font-medium transition-colors ${
-              loading
-                ? 'cursor-not-allowed bg-gray-400'
-                : 'bg-blue-600 hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
-            } text-white`}
-          >
-            {loading ? 'Submitting Application...' : 'Submit Application'}
-          </button>
+          <SubmitButton loading={loading} />
         </div>
         {/* Status Messages */}
         {submitSuccess && (
