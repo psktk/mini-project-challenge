@@ -114,7 +114,7 @@ k8s-deploy:
 	@kubectl apply -f deploy/database-secrets.yaml
 	@kubectl apply -f deploy/database-pvc.yaml
 	@kubectl apply -f deploy/database-configmap.yaml
-	@kubectl apply -f deploy/database-deployment.yaml
+	@kubectl apply -f deploy/database-statefulset.yaml
 	@kubectl apply -f deploy/database-service.yaml
 	@echo ""
 	@echo "⏳ Waiting for Database to be ready..."
@@ -141,7 +141,7 @@ k8s-clean:
 	@kubectl delete -f deploy/backend-deployment.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/backend-service.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/backend-secrets.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/database-deployment.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/database-statefulset.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-service.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-configmap.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-pvc.yaml --ignore-not-found=true
