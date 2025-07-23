@@ -108,28 +108,7 @@ docker-build:
 # Deploy to Kubernetes
 .PHONY: k8s-deploy
 k8s-deploy:
-	@$(MAKE) k8s-clean
-	@echo ""
-	@echo "🔄 Deploying to Kubernetes..."
-	@kubectl apply -f deploy/database-secrets.yaml
-	@kubectl apply -f deploy/database-pvc.yaml
-	@kubectl apply -f deploy/database-configmap.yaml
-	@kubectl apply -f deploy/database-statefulset.yaml
-	@kubectl apply -f deploy/database-service.yaml
-	@echo ""
-	@echo "⏳ Waiting for Database to be ready..."
-	@kubectl wait --for=condition=ready pod -l app=database --timeout=120s
-	@kubectl apply -f deploy/backend-secrets.yaml
-	@kubectl apply -f deploy/backend-deployment.yaml
-	@kubectl apply -f deploy/backend-service.yaml
-	@kubectl apply -f deploy/frontend-secrets.yaml
-	@kubectl apply -f deploy/frontend-deployment.yaml
-	@kubectl apply -f deploy/frontend-service.yaml
-	@echo ""
-	@echo "✅ Deployment complete! Services will be available at:"
-	@echo "  Frontend: http://localhost:30080"
-	@echo "  Backend: http://localhost:30090"
-	@echo "  Database: http://localhost:30050"
+	@./scripts/k8s-deploy.sh
 
 # Clean Kubernetes resources
 .PHONY: k8s-clean
