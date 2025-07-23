@@ -2,7 +2,7 @@
 
 import LoanAppForm from './LoanAppForm'
 import StatusMessage from './StatusMessage'
-import { useLoanApp } from './useLoanApp'
+import { useLoanApp } from './hooks/useLoanApp'
 
 export default function LoanAppPage() {
   const { formData, errors, loading, submitSuccess, submitError, handleInputChange, handleSubmit } = useLoanApp()

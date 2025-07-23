@@ -2,13 +2,13 @@
 
 import { formatCurrency } from '@/lib/format'
 import { LOAN_PURPOSES } from '@/lib/validation'
+import { LoanApplicationData, ValidationErrors } from './hooks/useLoanApp'
 import InputEmail from './inputs/InputEmail'
 import InputNumber from './inputs/InputNumber'
 import InputTel from './inputs/InputTel'
 import InputText from './inputs/InputText'
 import SelectInput from './inputs/SelectInput'
 import SubmitButton from './SubmitButton'
-import { LoanApplicationData, ValidationErrors } from './useLoanApp'
 
 export default function LoanAppForm({
   formData,
