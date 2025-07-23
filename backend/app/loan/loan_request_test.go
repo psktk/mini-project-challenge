@@ -94,26 +94,43 @@ func TestLoanRequest(t *testing.T) {
 		assert.Nil(t, err)
 	})
 
-	t.Run("result: should return LoanResult with default values", func(t *testing.T) {
-		ts := time.Now()
-		res := validLoan.result(ts)
+	t.Run("method result", func(t *testing.T) {
+		t.Run("should return ApplicationID in UUID format", func(t *testing.T) {
+			ts := time.Now()
+			res := validLoan.result(ts)
+			assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
+		})
 
-		assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
-		assert.Equal(t, true, res.Eligible)
-		assert.Equal(t, "Eligible under base rules", res.Reason)
-		assert.Equal(t, ts.Format(time.RFC3339), res.Timestamp)
-	})
+		t.Run("should return Timestamp in RFC3339 format", func(t *testing.T) {
+			ts := time.Now()
+			res := validLoan.result(ts)
+			assert.Equal(t, ts.Format(time.RFC3339), res.Timestamp)
+		})
 
-	t.Run("result: should return LoanResult with error if validation fails", func(t *testing.T) {
-		ts := time.Now()
-		l := validLoan
-		l.MonthlyIncome = 9999.99 // Invalid income
-		res := l.result(ts)
+		t.Run("should return truthy eligible if valid", func(t *testing.T) {
+			res := validLoan.result(time.Now())
+			assert.Equal(t, true, res.Eligible)
+		})
 
-		assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
-		assert.Equal(t, false, res.Eligible)
-		assert.Equal(t, "Monthly income is insufficient", res.Reason)
-		assert.Equal(t, ts.Format(time.RFC3339), res.Timestamp)
+		t.Run("should return falsy eligible if invalid", func(t *testing.T) {
+			l := validLoan
+			l.MonthlyIncome = 9999.99 // Invalid income
+			res := l.result(time.Now())
+			assert.Equal(t, false, res.Eligible)
+		})
+
+		t.Run("should return eligibility reason if valid", func(t *testing.T) {
+			res := validLoan.result(time.Now())
+			assert.Equal(t, "Eligible under base rules", res.Reason)
+
+		})
+
+		t.Run("should return invalid reason if invalid", func(t *testing.T) {
+			l := validLoan
+			l.MonthlyIncome = 9999.99 // Invalid income
+			res := l.result(time.Now())
+			assert.Equal(t, "Monthly income is insufficient", res.Reason)
+		})
 	})
 
 	t.Run("toRecord: should return LoanRecord with correct values", func(t *testing.T) {
