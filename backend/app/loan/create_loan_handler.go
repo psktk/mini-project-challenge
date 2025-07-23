@@ -14,6 +14,11 @@ func (h *handler) CreateLoan(c *gin.Context) {
 		return
 	}
 
+	if err := l.bind(); err != nil {
+		c.JSON(http.StatusBadRequest, badRequest(err))
+		return
+	}
+
 	t := time.Now().In(bkk)
 	res := l.result(t)
 
