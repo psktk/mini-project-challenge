@@ -1,6 +1,6 @@
 import { LOAN_PURPOSES } from '@/lib/validation'
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { useLoanApplicationForm } from './useLoanApplicationForm'
+import { useLoanApplicationForm, validate, ValidationErrors } from './useLoanApplicationForm'
 
 // Mock createLoan API
 jest.mock('@/lib/api/loans', () => ({
@@ -40,5 +40,49 @@ describe('useLoanApplicationForm', () => {
       expect(result.current.formData.email).toBe('')
       expect(result.current.errors).toEqual({})
     })
+  })
+})
+
+describe('form validation', () => {
+  it('returns zero error key for valid input', () => {
+    const errors: ValidationErrors = validate({
+      fullName: 'Somkanit Jitsanook',
+      monthlyIncome: 5000,
+      loanAmount: 10000,
+      loanPurpose: 'home',
+      age: 25,
+      phoneNumber: '0851234567',
+      email: 'demo@example.com',
+    })
+
+    expect(Object.keys(errors)).toHaveLength(0)
+  })
+
+  it('returns maximum error keys for empty input', () => {
+    const errors: ValidationErrors = validate({
+      fullName: '',
+      monthlyIncome: 0,
+      loanAmount: 0,
+      loanPurpose: '',
+      age: 0,
+      phoneNumber: '',
+      email: '',
+    })
+
+    expect(Object.keys(errors)).toHaveLength(7)
+  })
+
+  it('returns specific error messages for invalid inputs', () => {
+    const errors: ValidationErrors = validate({
+      fullName: 'S',
+      monthlyIncome: 5000,
+      loanAmount: 10000,
+      loanPurpose: 'home',
+      age: 25,
+      phoneNumber: '0851234567',
+      email: 'demo@example.com',
+    })
+
+    expect(errors.fullName).toBe('Full name must be at least 2 characters')
   })
 })

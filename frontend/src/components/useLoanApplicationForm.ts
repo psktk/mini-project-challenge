@@ -59,20 +59,7 @@ export function useLoanApplicationForm() {
   )
 
   const validateForm = useCallback((): boolean => {
-    const newErrors: ValidationErrors = {
-      fullName: validateFullName(formData.fullName),
-      monthlyIncome: validateMonthlyIncome(formData.monthlyIncome),
-      loanAmount: validateLoanAmount(formData.loanAmount),
-      loanPurpose: validateLoanPurpose(formData.loanPurpose),
-      age: validateAge(formData.age),
-      phoneNumber: validatePhoneNumber(formData.phoneNumber),
-      email: validateEmail(formData.email),
-    }
-    Object.keys(newErrors).forEach((key: string) => {
-      if (newErrors[key as keyof ValidationErrors] === undefined) {
-        delete newErrors[key as keyof ValidationErrors]
-      }
-    })
+    const newErrors: ValidationErrors = validate(formData)
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }, [formData])
@@ -113,4 +100,24 @@ export function useLoanApplicationForm() {
     handleInputChange,
     handleSubmit,
   }
+}
+
+export function validate(formData: LoanApplicationData): ValidationErrors {
+  const errors: ValidationErrors = {
+    fullName: validateFullName(formData.fullName),
+    monthlyIncome: validateMonthlyIncome(formData.monthlyIncome),
+    loanAmount: validateLoanAmount(formData.loanAmount),
+    loanPurpose: validateLoanPurpose(formData.loanPurpose),
+    age: validateAge(formData.age),
+    phoneNumber: validatePhoneNumber(formData.phoneNumber),
+    email: validateEmail(formData.email),
+  }
+
+  Object.keys(errors).forEach((key) => {
+    if (errors[key as keyof ValidationErrors] === undefined) {
+      delete errors[key as keyof ValidationErrors]
+    }
+  })
+
+  return errors
 }
