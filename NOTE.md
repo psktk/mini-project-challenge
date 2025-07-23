@@ -121,24 +121,47 @@ For load testing, we are using [k6](https://k6.io/). There are a lot of options 
 
 #### Key Lessons Learned
 
-- Developing a whole application from scratch is tough but enjoyable.
-- Testing is crucial to ensure the application works as expected. It may take time to write tests, but it pays off in the long run.
+- Developing a whole application from scratch is tough but AI-assisted development makes it become enjoyable since it helps to write code faster and more efficiently, reducing the cognitive load on developers, and allowing them to focus on higher-level design and architecture.
+- Writing unit tests and integration tests is essential to ensure the functionality of the application and to catch bugs early in the development process. It may take time to write tests, but it pays off in the long run.
 - Refactoring code is essential for scalability, maintainability, and readability.
-- Using Docker for local development can simplify the setup process, but it requires understanding how to configure services correctly.
+- Using Docker for local development can simplify the setup process, but it requires understanding how to configure services correctly
 - Kubernetes may be complex, but it is easy to use once you understand the basics. It provides powerful features for managing containerized applications.
 - Tuning the system for performance and scalability is challenging but rewarding. It requires understanding the system's architecture, identifying bottlenecks, and applying best practices.
+- AI tools like GitHub Copilot and ChatGPT can significantly enhance productivity by providing code suggestions, explanations, and debugging assistance.
+- Learning new technologies and frameworks can be challenging, but it is essential for personal and professional growth. It requires patience, practice, and a willingness to experiment.
+- To know what you don't know is the first step to learning. It is important to identify gaps in knowledge and seek resources to fill those gaps.
+
+> 💡 **Insights**:
+>
+> I had a long, frustrating period in which I was stuck on spike testing the system with k6 with a maximum of 1000 VUs. It was also a period of trying to understand how to use k6. I was trying to find the cause of the issue with the help of AI, trying to find the cause, tried many different approaches but still couldn't find a solution. Later, I knew that the problem may be the local connection, but still can't solve it.
+>
+> After some time, when I felt frustrated enough, I decided to try to reduce the spike load to 500 VUs to see if it would help, and the system was able to handle it. I was so happy that I could finally test the system with a realistic load.
+>
+> After realizing this, I tried to increase the load gradually – 700 VUs, 800 VUs, and I found that the system could handle up to 900 VUs (and maybe even 999 VUs) without any issues. This experience taught me the importance of patience and perseverance in problem-solving. It also reinforced the idea that sometimes, taking a step back and simplifying the problem can lead to a solution.
+>
+> On the other hand, I also learned that I wasted a lot of time trying to find the cause of the issue, which is also insignificant, with the help of AI, which was not helpful in this case. I should have focused on simplifying the problem and finding a solution instead of trying to find the cause of the issue.
+>
+> This experience might be expensive, but it is a valuable lesson learned.
 
 #### Strengths of Implementation
 
 - Focused on writing clean, maintainable code.
 - Write unit tests to ensure the functionality of the application.
 - Write some integration tests to ensure the composed components work together as expected.
+- Refactor code when it becomes difficult to read or maintain.
+- Troubleshoot issues with the help of AI tools like GitHub Copilot and ChatGPT.
 
 #### Areas for Future Improvement
 
 - Integrate the system using Docker for easier testing and deployment.
+- Kubernetes knowledge could be handy in the future. I should explore more about it.
 - Improve using AI skills to identify problems and suggest solutions.
 - Enhance monitoring and logging for better observability.
+- Explore more advanced features of k6 for load testing, such as custom metrics and thresholds.
+- Consider implementing a CI/CD pipeline for automated testing and deployment.
+- Explore more about performance tuning and optimization techniques for the system.
+- Explore more about security best practices for web applications, such as input validation, authentication, and authorization.
+- Consider implementing a more robust error handling and logging mechanism to improve debugging and troubleshooting.
 
 ### Team Member 2: [Your Name]
 
