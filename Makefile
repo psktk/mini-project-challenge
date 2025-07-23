@@ -108,18 +108,22 @@ docker-build:
 # Deploy to Kubernetes
 .PHONY: k8s-deploy
 k8s-deploy:
-	@echo "Deploying to Kubernetes..."
+	@$(MAKE) k8s-clean
+	@echo ""
+	@echo "🔄 Deploying to Kubernetes..."
 	@kubectl apply -f deploy/database-pvc.yaml
 	@kubectl apply -f deploy/database-configmap.yaml
 	@kubectl apply -f deploy/database-deployment.yaml
 	@kubectl apply -f deploy/database-service.yaml
-	@echo "Waiting for Database to be ready..."
+	@echo ""
+	@echo "⏳ Waiting for Database to be ready..."
 	@kubectl wait --for=condition=ready pod -l app=database --timeout=120s
 	@kubectl apply -f deploy/backend-deployment.yaml
 	@kubectl apply -f deploy/backend-service.yaml
 	@kubectl apply -f deploy/frontend-deployment.yaml
 	@kubectl apply -f deploy/frontend-service.yaml
-	@echo "Deployment complete! Services will be available at:"
+	@echo ""
+	@echo "✅ Deployment complete! Services will be available at:"
 	@echo "  Frontend: http://localhost:30080"
 	@echo "  Backend: http://localhost:30090"
 	@echo "  Database: http://localhost:30050"
@@ -127,7 +131,7 @@ k8s-deploy:
 # Clean Kubernetes resources
 .PHONY: k8s-clean
 k8s-clean:
-	@echo "Cleaning Kubernetes resources..."
+	@echo "🧹 Cleaning Kubernetes resources..."
 	@kubectl delete -f deploy/frontend-deployment.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/frontend-service.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/backend-deployment.yaml --ignore-not-found=true
@@ -136,12 +140,8 @@ k8s-clean:
 	@kubectl delete -f deploy/database-service.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-configmap.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-pvc.yaml --ignore-not-found=true
-	@echo "Kubernetes resources cleaned!"
+	@echo "✅ Kubernetes resources cleaned!"
 
-.PHONY: k8s-redeploy
-k8s-redeploy:
-	@$(MAKE) k8s-clean
-	@$(MAKE) k8s-deploy
 
 # Backend commands
 .PHONY: bed-test-cov
