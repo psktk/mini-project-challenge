@@ -8,31 +8,29 @@ make k8s-clean
 cd deploy
 
 # Deploy database resources
-kubectl apply -f database-secrets.yaml
-kubectl apply -f database-pvc.yaml
-kubectl apply -f database-configmap.yaml
-kubectl apply -f database-statefulset.yaml
-kubectl apply -f database-service.yaml
+kubectl apply -f database-secrets.yaml >/dev/null
+kubectl apply -f database-pvc.yaml >/dev/null
+kubectl apply -f database-configmap.yaml >/dev/null
+kubectl apply -f database-statefulset.yaml >/dev/null
+kubectl apply -f database-service.yaml >/dev/null
 
-echo "⏳ Waiting for Database to be ready..."
-kubectl wait --for=condition=ready pod -l app=database --timeout=60s
+echo "⏳ Waiting for database to be ready..."
+kubectl wait --for=condition=ready pod -l app=database --timeout=60s >/dev/null
 
 # Deploy backend resources
-kubectl apply -f backend-secrets.yaml
-kubectl apply -f backend-deployment.yaml
-kubectl apply -f backend-service.yaml
+kubectl apply -f backend-secrets.yaml >/dev/null
+kubectl apply -f backend-deployment.yaml >/dev/null
+kubectl apply -f backend-service.yaml >/dev/null
 
-echo "⏳ Waiting for Backend to be ready..."
-kubectl wait --for=condition=ready pod -l app=backend --timeout=60s
+echo "⏳ Waiting for backend to be ready..."
+kubectl wait --for=condition=ready pod -l app=backend --timeout=60s >/dev/null
 
 # Deploy frontend resources
-kubectl apply -f frontend-secrets.yaml
-kubectl apply -f frontend-deployment.yaml
-kubectl apply -f frontend-service.yaml
+kubectl apply -f frontend-secrets.yaml >/dev/null
+kubectl apply -f frontend-deployment.yaml >/dev/null
+kubectl apply -f frontend-service.yaml >/dev/null
 
-echo "⏳ Waiting for Frontend to be ready..."
-kubectl wait --for=condition=ready pod -l app=frontend --timeout=60s
+echo "⏳ Waiting for frontend to be ready..."
+kubectl wait --for=condition=ready pod -l app=frontend --timeout=60s >/dev/null
 
-# Print service URLs
-echo ""
 echo "✅ Deployment complete!"
