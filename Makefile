@@ -10,10 +10,27 @@ help:
 setup:
 	@scripts/setup.sh
 
+
+# Colima commands
 .PHONY: colima-start
 colima-start:
 	@colima stop
 	@colima start --kubernetes --cpu 4 --memory 8 --disk 60
+
+.PHONY: colima-reset
+colima-reset:
+	@read -p "Are you sure you want to reset Colima? This will delete all Colima data. [y/N]: " confirm; \
+	if [ "$$confirm" != "y" ] && [ "$$confirm" != "Y" ]; then \
+		echo "Colima reset aborted."; \
+		exit 1; \
+	fi
+	@colima stop
+	@colima delete
+	@brew uninstall colima
+	@brew install colima
+	@docker context use colima
+	@docker info
+	@echo "✅ Colima has been reset. Please run 'make colima-start' to start it again."
 
 
 # Start the complete system
