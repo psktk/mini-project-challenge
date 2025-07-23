@@ -134,19 +134,7 @@ k8s-deploy:
 # Clean Kubernetes resources
 .PHONY: k8s-clean
 k8s-clean:
-	@echo "🧹 Cleaning Kubernetes resources..."
-	@kubectl delete -f deploy/frontend-deployment.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/frontend-service.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/frontend-secrets.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/backend-deployment.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/backend-service.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/backend-secrets.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/database-statefulset.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/database-service.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/database-configmap.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/database-pvc.yaml --ignore-not-found=true
-	@kubectl delete -f deploy/database-secrets.yaml --ignore-not-found=true
-	@echo "✅ Kubernetes resources cleaned!"
+	@./scripts/k8s-clean.sh
 
 
 # Backend commands
