@@ -10,7 +10,7 @@ import SelectInput from './inputs/SelectInput'
 import SubmitButton from './SubmitButton'
 import { LoanApplicationData, ValidationErrors } from './useLoanApplicationForm'
 
-export default function LoanApplicationForm({
+export default function LoanAppForm({
   formData,
   errors,
   loading,
