@@ -15,7 +15,7 @@ type LoanRequest struct {
 	LoanPurpose   string  `json:"loanPurpose"`
 	Age           int     `json:"age"`
 	PhoneNumber   string  `json:"phoneNumber"`
-	Email         string  `json:"email" binding:"email"`
+	Email         string  `json:"email"`
 }
 
 func (l LoanRequest) validateRequiredFields() error {
@@ -70,6 +70,9 @@ func (l LoanRequest) bind() error {
 		return err
 	}
 	if err := bindPhoneNumber(l.PhoneNumber); err != nil {
+		return err
+	}
+	if err := bindEmail(l.Email); err != nil {
 		return err
 	}
 	return nil

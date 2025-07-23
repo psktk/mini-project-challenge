@@ -100,6 +100,14 @@ func TestLoanRequest(t *testing.T) {
 			assert.EqualError(t, err, "Phone number must be 10 digits")
 		})
 
+		t.Run("should return error for invalid email", func(t *testing.T) {
+			l := validLoan
+			l.Email = "invalid-email" // Invalid email format
+			err := l.bind()
+			assert.NotNil(t, err)
+			assert.EqualError(t, err, "Email must be a valid email address")
+		})
+
 		t.Run("should return nil for valid request", func(t *testing.T) {
 			err := validLoan.bind()
 			assert.Nil(t, err)

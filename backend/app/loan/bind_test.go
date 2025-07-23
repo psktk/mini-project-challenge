@@ -112,3 +112,24 @@ func TestBindPhoneNumber(t *testing.T) {
 		}
 	}
 }
+
+func TestBindEmail(t *testing.T) {
+	testCases := []struct {
+		email  string
+		errMsg string
+	}{
+		{"invalid-email", "Email must be a valid email address"},
+		{"valid.email@example.com", ""},
+		{"another.valid.email@example.co.uk", ""},
+		{"invalid.email@.com", "Email must be a valid email address"},
+	}
+
+	for _, tc := range testCases {
+		err := bindEmail(tc.email)
+		if tc.errMsg == "" {
+			assert.Nil(t, err)
+		} else {
+			assert.EqualError(t, err, tc.errMsg)
+		}
+	}
+}

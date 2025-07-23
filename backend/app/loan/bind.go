@@ -43,3 +43,10 @@ func bindPhoneNumber(phone string) error {
 	}
 	return nil
 }
+
+func bindEmail(email string) error {
+	if !regexp.MustCompile(`^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`).MatchString(email) {
+		return errors.New("Email must be a valid email address")
+	}
+	return nil
+}
