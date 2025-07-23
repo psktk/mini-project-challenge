@@ -24,7 +24,7 @@ spec:
             - name: PORT
               value: "30090"
             - name: PUBLIC_FRONTEND_URL
-              value: "http://localhost"
+              value: "http://frontend-service"
             - name: PUBLIC_FRONTEND_PORT
               value: "30080"
             - name: DB_HOST
