@@ -32,11 +32,20 @@ spec:
             - name: DB_PORT
               value: "5432"
             - name: DB_USER
-              value: "loan_user"
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secrets
+                  key: DB_USER
             - name: DB_PASSWORD
-              value: "loan_password"
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secrets
+                  key: DB_PASSWORD
             - name: DB_NAME
-              value: "loan_app"
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secrets
+                  key: DB_NAME
             - name: DB_SSLMODE
               value: "disable"
             - name: GOMAXPROCS

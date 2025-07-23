@@ -32,11 +32,20 @@ spec:
             - containerPort: 5432
           env:
             - name: POSTGRES_DB
-              value: "loan_app"
+              valueFrom:
+                secretKeyRef:
+                  name: database-secrets
+                  key: POSTGRES_DB
             - name: POSTGRES_USER
-              value: "loan_user"
+              valueFrom:
+                secretKeyRef:
+                  name: database-secrets
+                  key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
-              value: "loan_password"
+              valueFrom:
+                secretKeyRef:
+                  name: database-secrets
+                  key: POSTGRES_PASSWORD
             - name: POSTGRES_INITDB_ARGS
               value: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
             - name: TZ

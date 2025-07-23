@@ -111,6 +111,7 @@ k8s-deploy:
 	@$(MAKE) k8s-clean
 	@echo ""
 	@echo "🔄 Deploying to Kubernetes..."
+	@kubectl apply -f deploy/database-secrets.yaml
 	@kubectl apply -f deploy/database-pvc.yaml
 	@kubectl apply -f deploy/database-configmap.yaml
 	@kubectl apply -f deploy/database-deployment.yaml
@@ -118,8 +119,10 @@ k8s-deploy:
 	@echo ""
 	@echo "⏳ Waiting for Database to be ready..."
 	@kubectl wait --for=condition=ready pod -l app=database --timeout=120s
+	@kubectl apply -f deploy/backend-secrets.yaml
 	@kubectl apply -f deploy/backend-deployment.yaml
 	@kubectl apply -f deploy/backend-service.yaml
+	@kubectl apply -f deploy/frontend-secrets.yaml
 	@kubectl apply -f deploy/frontend-deployment.yaml
 	@kubectl apply -f deploy/frontend-service.yaml
 	@echo ""
@@ -134,12 +137,15 @@ k8s-clean:
 	@echo "🧹 Cleaning Kubernetes resources..."
 	@kubectl delete -f deploy/frontend-deployment.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/frontend-service.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/frontend-secrets.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/backend-deployment.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/backend-service.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/backend-secrets.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-deployment.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-service.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-configmap.yaml --ignore-not-found=true
 	@kubectl delete -f deploy/database-pvc.yaml --ignore-not-found=true
+	@kubectl delete -f deploy/database-secrets.yaml --ignore-not-found=true
 	@echo "✅ Kubernetes resources cleaned!"
 
 
