@@ -12,6 +12,12 @@ function deploy_resource() {
     kubectl apply -f $file >/dev/null
 }
 
+function wait_pod_ready() {
+    local label=$1
+    local timeout=$2
+    kubectl wait --for=condition=ready pod -l app=$label --timeout=${timeout} >/dev/null
+}
+
 cd deploy
 
 # Deploy database resources
@@ -22,7 +28,7 @@ deploy_resource database-statefulset.yaml
 deploy_resource database-service.yaml
 
 echo "⏳ Waiting for database to be ready..."
-kubectl wait --for=condition=ready pod -l app=database --timeout=60s >/dev/null
+wait_pod_ready database 60s
 
 # Deploy backend resources
 deploy_resource backend-secrets.yaml
@@ -30,7 +36,7 @@ deploy_resource backend-deployment.yaml
 deploy_resource backend-service.yaml
 
 echo "⏳ Waiting for backend to be ready..."
-kubectl wait --for=condition=ready pod -l app=backend --timeout=60s >/dev/null
+wait_pod_ready backend 60s
 
 # Deploy frontend resources
 deploy_resource frontend-secrets.yaml
@@ -38,6 +44,6 @@ deploy_resource frontend-deployment.yaml
 deploy_resource frontend-service.yaml
 
 echo "⏳ Waiting for frontend to be ready..."
-kubectl wait --for=condition=ready pod -l app=frontend --timeout=60s >/dev/null
+wait_pod_ready frontend 60s
 
 echo "✅ Deployment complete!"
