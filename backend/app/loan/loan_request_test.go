@@ -60,6 +60,14 @@ func TestLoanRequest(t *testing.T) {
 			assert.Equal(t, "Full name must be between 2 and 255 characters", err.Error())
 		})
 
+		t.Run("should return error for invalid monthly income", func(t *testing.T) {
+			l := validLoan
+			l.MonthlyIncome = 4999.99 // Below minimum threshold
+			err := l.bind()
+			assert.NotNil(t, err)
+			assert.EqualError(t, err, "Monthly income must be between 5,000 and 5,000,000")
+		})
+
 		t.Run("should return nil for valid request", func(t *testing.T) {
 			err := validLoan.bind()
 			assert.Nil(t, err)

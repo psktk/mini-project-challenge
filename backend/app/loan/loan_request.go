@@ -10,7 +10,7 @@ import (
 
 type LoanRequest struct {
 	FullName      string  `json:"fullName"`
-	MonthlyIncome float64 `json:"monthlyIncome" binding:"min=5000,max=5000000"`
+	MonthlyIncome float64 `json:"monthlyIncome"`
 	LoanAmount    float64 `json:"loanAmount" binding:"min=1000,max=5000000"`
 	LoanPurpose   string  `json:"loanPurpose"`
 	Age           int     `json:"age" binding:"min=1"`
@@ -55,6 +55,9 @@ func (l LoanRequest) bind() error {
 		return err
 	}
 	if err := validateFullName(l.FullName); err != nil {
+		return err
+	}
+	if err := bindMonthlyIncome(l.MonthlyIncome); err != nil {
 		return err
 	}
 	return nil
