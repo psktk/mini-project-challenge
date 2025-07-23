@@ -1,4 +1,5 @@
 import { LOAN_PURPOSES } from '@/lib/validation'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { useLoanApplicationForm, validate, ValidationErrors } from './useLoanApplicationForm'
 
@@ -9,7 +10,10 @@ jest.mock('@/lib/api/loans', () => ({
 
 describe('useLoanApplicationForm', () => {
   it('submits valid form data and resets state', async () => {
-    const { result } = renderHook(() => useLoanApplicationForm())
+    const queryClient = new QueryClient()
+    const { result } = renderHook(() => useLoanApplicationForm(), {
+      wrapper: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
+    })
 
     // Fill out the form
     act(() => {

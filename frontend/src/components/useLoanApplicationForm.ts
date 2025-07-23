@@ -8,6 +8,7 @@ import {
   validateMonthlyIncome,
   validatePhoneNumber,
 } from '@/lib/validation'
+import { useMutation } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'
 
 export interface LoanApplicationData {
@@ -46,9 +47,7 @@ export function useLoanApplicationForm() {
 
   const [formData, setFormData] = useState<LoanApplicationData>(initialFormData)
   const [errors, setErrors] = useState<ValidationErrors>({})
-  const [loading, setLoading] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
-  const [submitError, setSubmitError] = useState<string>('')
 
   const handleInputChange = useCallback(
     (field: keyof LoanApplicationData, value: string | number) => {
@@ -69,26 +68,28 @@ export function useLoanApplicationForm() {
     setErrors({})
   }, [initialFormData])
 
+  const {
+    mutate: submitLoan,
+    isPending: loading,
+    error: submitError,
+  } = useMutation({
+    mutationFn: () => createLoan(formData),
+    onSuccess: () => {
+      setSubmitSuccess(true)
+      resetForm()
+    },
+    onError: () => {
+      setSubmitSuccess(false)
+    },
+  })
+
   const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
+    (e: React.FormEvent) => {
       e.preventDefault()
       if (!validateForm()) return
-      setLoading(true)
-      setSubmitError('')
-      setSubmitSuccess(false)
-      try {
-        await createLoan(formData)
-        setSubmitSuccess(true)
-        resetForm()
-      } catch (error) {
-        const message =
-          error instanceof Error ? error.message : typeof error === 'string' ? error : 'Failed to submit application'
-        setSubmitError(message)
-      } finally {
-        setLoading(false)
-      }
+      submitLoan()
     },
-    [formData, validateForm, resetForm]
+    [submitLoan, validateForm]
   )
 
   return {
@@ -96,7 +97,7 @@ export function useLoanApplicationForm() {
     errors,
     loading,
     submitSuccess,
-    submitError,
+    submitError: submitError instanceof Error ? submitError.message : '',
     handleInputChange,
     handleSubmit,
   }
