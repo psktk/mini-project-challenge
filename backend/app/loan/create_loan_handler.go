@@ -18,10 +18,7 @@ func (h *handler) CreateLoan(c *gin.Context) {
 	ts := time.Now().In(bkk)
 
 	if err := h.storage.CreateLoan(c.Request.Context(), l.toRecord(res, ts)); err != nil {
-		c.JSON(http.StatusInternalServerError, Error{
-			Message: "Internal server error",
-			Reason:  err.Error(),
-		})
+		c.JSON(http.StatusInternalServerError, internalErr(err))
 		return
 	}
 

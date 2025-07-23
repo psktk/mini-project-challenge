@@ -15,3 +15,12 @@ func TestBadRequest(t *testing.T) {
 		assert.Equal(t, "test error", e.Reason)
 	})
 }
+
+func TestInternalErr(t *testing.T) {
+	t.Run("should return correct internal error response", func(t *testing.T) {
+		e := internalErr(errors.New("storage error"))
+
+		assert.Equal(t, "Internal server error", e.Message)
+		assert.Equal(t, "storage error", e.Reason)
+	})
+}

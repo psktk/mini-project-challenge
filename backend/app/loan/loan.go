@@ -24,6 +24,13 @@ func badRequest(err error) Error {
 	}
 }
 
+func internalErr(err error) Error {
+	return Error{
+		Message: "Internal server error",
+		Reason:  err.Error(),
+	}
+}
+
 type LoanResult struct {
 	ApplicationID string `json:"applicationId"`
 	Eligible      bool   `json:"eligible"`
