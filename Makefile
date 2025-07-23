@@ -146,31 +146,7 @@ fed-test:
 # Run e2e
 .PHONY: e2e
 e2e:
-	@echo "🔴 Killing any existing backend and frontend processes..."
-	@$(MAKE) stop-local
-	@echo ""
-	@echo "🚀 Step 1/5: Building applications..."
-	@$(MAKE) build
-	@echo ""
-	@echo "🚀 Step 2/5: Starting PostgreSQL database..."
-	@$(MAKE) start-db
-	@echo ""
-	@echo "🚀 Step 3/5: Starting backend service..."
-	@cd backend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && ./main &
-	@sleep 3
-	@echo ""
-	@echo "🚀 Step 4/5: Starting frontend service..."
-	@cd frontend && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm start &
-	@sleep 5
-	@echo ""
-	@echo "🚀 Step 5/5: Running Playwright tests..."
-	@cd e2e && npm install && if [ -f .env ]; then export $$(grep -v '^#' .env | xargs); fi && npm test; \
-	TEST_RESULT=$$?; \
-	if [ $$TEST_RESULT -eq 0 ]; then echo "✅ E2E tests passed!"; else echo "❌ E2E tests failed!"; fi; \
-	exit $$TEST_RESULT
-	@echo ""
-	@echo "🔴 Killing backend and frontend processes..."
-	@$(MAKE) stop-local
+	@./scripts/e2e.sh
 
 # Run all tests (backend, frontend, then e2e)
 .PHONY: test
