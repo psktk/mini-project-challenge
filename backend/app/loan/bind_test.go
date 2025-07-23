@@ -91,3 +91,24 @@ func TestBindAge(t *testing.T) {
 		}
 	}
 }
+
+func TestBindPhoneNumber(t *testing.T) {
+	testCases := []struct {
+		phone  string
+		errMsg string
+	}{
+		{"123456789", "Phone number must be 10 digits"},
+		{"1234567890", ""},
+		{"12345678901", "Phone number must be 10 digits"},
+		{"08512A4567", "Phone number must be numeric"},
+	}
+
+	for _, tc := range testCases {
+		err := bindPhoneNumber(tc.phone)
+		if tc.errMsg == "" {
+			assert.Nil(t, err)
+		} else {
+			assert.EqualError(t, err, tc.errMsg)
+		}
+	}
+}

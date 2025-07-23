@@ -2,6 +2,7 @@ package loan
 
 import (
 	"errors"
+	"regexp"
 	"slices"
 )
 
@@ -29,6 +30,16 @@ func bindLoanPurpose(purpose string) error {
 func bindAge(age int) error {
 	if age < 0 {
 		return errors.New("Age must be a number more than 0")
+	}
+	return nil
+}
+
+func bindPhoneNumber(phone string) error {
+	if len(phone) != 10 {
+		return errors.New("Phone number must be 10 digits")
+	}
+	if !regexp.MustCompile(`^\d{10}$`).MatchString(phone) {
+		return errors.New("Phone number must be numeric")
 	}
 	return nil
 }

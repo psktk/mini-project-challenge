@@ -92,6 +92,14 @@ func TestLoanRequest(t *testing.T) {
 			assert.EqualError(t, err, "Age must be a number more than 0")
 		})
 
+		t.Run("should return error for invalid phone number", func(t *testing.T) {
+			l := validLoan
+			l.PhoneNumber = "12345" // Invalid phone number
+			err := l.bind()
+			assert.NotNil(t, err)
+			assert.EqualError(t, err, "Phone number must be 10 digits")
+		})
+
 		t.Run("should return nil for valid request", func(t *testing.T) {
 			err := validLoan.bind()
 			assert.Nil(t, err)

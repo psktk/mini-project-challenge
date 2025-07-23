@@ -14,7 +14,7 @@ type LoanRequest struct {
 	LoanAmount    float64 `json:"loanAmount"`
 	LoanPurpose   string  `json:"loanPurpose"`
 	Age           int     `json:"age"`
-	PhoneNumber   string  `json:"phoneNumber" binding:"len=10"`
+	PhoneNumber   string  `json:"phoneNumber"`
 	Email         string  `json:"email" binding:"email"`
 }
 
@@ -67,6 +67,9 @@ func (l LoanRequest) bind() error {
 		return err
 	}
 	if err := bindAge(l.Age); err != nil {
+		return err
+	}
+	if err := bindPhoneNumber(l.PhoneNumber); err != nil {
 		return err
 	}
 	return nil
