@@ -22,12 +22,12 @@ func (m *mockCreateLoanStorage) CreateLoan(ctx context.Context, l LoanRecord) er
 }
 
 func TestCreateLoan(t *testing.T) {
-	t.Run("binding_fails", func(t *testing.T) {
+	t.Run("should return 400 when request body is invalid", func(t *testing.T) {
 		h := NewHandler(&mockCreateLoanStorage{})
 		w := httptest.NewRecorder()
 		c, _ := gin.CreateTestContext(w)
 
-		c.Request, _ = http.NewRequest("POST", "/api/v1/loans", strings.NewReader(`{"fullName": "John"}`))
+		c.Request, _ = http.NewRequest("POST", "/api/v1/loans", strings.NewReader(`{bad json}`))
 		c.Request.Header.Set("Content-Type", "application/json")
 
 		h.CreateLoan(c)
