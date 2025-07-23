@@ -95,16 +95,15 @@ export default function LoanApplicationForm() {
         <div className="pt-4">
           <SubmitButton loading={loading} />
         </div>
-        {/* Status Messages */}
-        {submitSuccess && (
-          <StatusMessage
-            type="success"
-            title="Application Submitted Successfully!"
-            message="Your loan pre-qualification application has been received. We will review it and get back to you soon."
-          />
-        )}
-        {submitError && <StatusMessage type="error" title="Submission Failed" message={submitError} />}
       </form>
+      {submitSuccess && (
+        <StatusMessage
+          type="success"
+          title="Application Submitted Successfully!"
+          message="Your loan pre-qualification application has been received. We will review it and get back to you soon."
+        />
+      )}
+      {submitError && <StatusMessage type="error" title="Submission Failed" message={submitError} />}
     </div>
   )
 }
