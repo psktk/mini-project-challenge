@@ -43,6 +43,29 @@ func TestLoanRequest(t *testing.T) {
 		assert.Equal(t, "missing required fields: fullName, loanPurpose, phoneNumber, email", err.Error())
 	})
 
+	t.Run("method bind", func(t *testing.T) {
+		t.Run("should return error for missing required fields", func(t *testing.T) {
+			l := validLoan
+			l.FullName = ""
+			err := l.bind()
+			assert.NotNil(t, err)
+			assert.Equal(t, "missing required fields: fullName", err.Error())
+		})
+
+		t.Run("should return error for invalid full name", func(t *testing.T) {
+			l := validLoan
+			l.FullName = "A" // Below minimum length
+			err := l.bind()
+			assert.NotNil(t, err)
+			assert.Equal(t, "Full name must be between 2 and 255 characters", err.Error())
+		})
+
+		t.Run("should return nil for valid request", func(t *testing.T) {
+			err := validLoan.bind()
+			assert.Nil(t, err)
+		})
+	})
+
 	t.Run("validate: should return error for missing required fields", func(t *testing.T) {
 		l := validLoan
 		l.FullName = ""

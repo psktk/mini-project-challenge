@@ -50,6 +50,16 @@ func (l LoanRequest) validateRequiredFields() error {
 	return nil
 }
 
+func (l LoanRequest) bind() error {
+	if err := l.validateRequiredFields(); err != nil {
+		return err
+	}
+	if err := validateFullName(l.FullName); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (l LoanRequest) validate() error {
 	if err := l.validateRequiredFields(); err != nil {
 		return err
