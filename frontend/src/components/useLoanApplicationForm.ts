@@ -52,7 +52,9 @@ export function useLoanApplicationForm() {
   const handleInputChange = useCallback(
     (field: keyof LoanApplicationData, value: string | number) => {
       setFormData((prev) => ({ ...prev, [field]: value }))
-      errors[field] && setErrors((prev) => ({ ...prev, [field]: undefined }))
+      if (errors[field]) {
+        setErrors((prev) => ({ ...prev, [field]: undefined }))
+      }
     },
     [errors]
   )
