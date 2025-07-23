@@ -102,6 +102,32 @@ make test
 
 For load testing, we are using [k6](https://k6.io/). There are a lot of options available, even you can create your own scripts. You can read more about it in the `Makefile`.
 
+## Load Testing Results (Screenshots)
+
+### 1. Smoke Test
+
+<img src="./k6/screenshots/Screenshot 2568-07-24 at 03.23.35.png">
+
+### 2. Load Test
+
+<img src="./k6/screenshots/Screenshot 2568-07-24 at 03.34.08.png">
+
+### 3. Stress Test
+
+<img src="./k6/screenshots/Screenshot 2568-07-24 at 03.44.45.png">
+
+### 4. Spike Test (max 900 VUs)
+
+<img src="./k6/screenshots/Screenshot 2568-07-24 at 03.55.47.png">
+
+### 5. Load Web Test
+
+<img src="./k6/screenshots/Screenshot 2568-07-24 at 04.01.29.png">
+
+### 6. Validation Test
+
+<img src="./k6/screenshots/Screenshot 2568-07-24 at 04.02.16.png">
+
 ## AI Tools that I use
 
 - GitHub Copilot (paid version)
