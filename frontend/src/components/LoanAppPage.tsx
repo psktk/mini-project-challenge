@@ -2,11 +2,10 @@
 
 import LoanAppForm from './LoanAppForm'
 import StatusMessage from './StatusMessage'
-import { useLoanApplicationForm } from './useLoanApplicationForm'
+import { useLoanApp } from './useLoanApp'
 
 export default function LoanAppPage() {
-  const { formData, errors, loading, submitSuccess, submitError, handleInputChange, handleSubmit } =
-    useLoanApplicationForm()
+  const { formData, errors, loading, submitSuccess, submitError, handleInputChange, handleSubmit } = useLoanApp()
 
   return (
     <div className="mx-auto max-w-2xl rounded-lg bg-white p-8 shadow-lg">

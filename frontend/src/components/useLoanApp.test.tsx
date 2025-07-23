@@ -2,16 +2,16 @@ import { createLoan } from '@/lib/api/loans'
 import { LOAN_PURPOSES } from '@/lib/validation'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { LoanApplicationData, useLoanApplicationForm, validate, ValidationErrors } from './useLoanApplicationForm'
+import { LoanApplicationData, useLoanApp, validate, ValidationErrors } from './useLoanApp'
 
 jest.mock('@/lib/api/loans', () => ({
   createLoan: jest.fn().mockResolvedValue({ eligible: true }),
 }))
 
-describe('useLoanApplicationForm', () => {
+describe('useLoanApp', () => {
   function renderLoanFormHook() {
     const queryClient = new QueryClient()
-    const { result } = renderHook(() => useLoanApplicationForm(), {
+    const { result } = renderHook(() => useLoanApp(), {
       wrapper: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
     })
     return result

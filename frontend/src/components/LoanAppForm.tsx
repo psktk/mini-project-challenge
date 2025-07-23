@@ -8,7 +8,7 @@ import InputTel from './inputs/InputTel'
 import InputText from './inputs/InputText'
 import SelectInput from './inputs/SelectInput'
 import SubmitButton from './SubmitButton'
-import { LoanApplicationData, ValidationErrors } from './useLoanApplicationForm'
+import { LoanApplicationData, ValidationErrors } from './useLoanApp'
 
 export default function LoanAppForm({
   formData,

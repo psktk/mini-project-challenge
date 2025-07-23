@@ -31,7 +31,7 @@ export interface ValidationErrors {
   email?: string
 }
 
-export function useLoanApplicationForm() {
+export function useLoanApp() {
   const initialFormData = useMemo<LoanApplicationData>(
     () => ({
       fullName: '',
