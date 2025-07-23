@@ -11,7 +11,7 @@ import {
 import { useMutation } from '@tanstack/react-query'
 import { useCallback, useMemo, useState } from 'react'
 
-export interface LoanApplicationData {
+export interface LoanForm {
   fullName: string
   monthlyIncome: number
   loanAmount: number
@@ -32,7 +32,7 @@ export interface ValidationErrors {
 }
 
 export function useLoanApp() {
-  const initialFormData = useMemo<LoanApplicationData>(
+  const initialFormData = useMemo<LoanForm>(
     () => ({
       fullName: '',
       monthlyIncome: 0,
@@ -45,12 +45,12 @@ export function useLoanApp() {
     []
   )
 
-  const [formData, setFormData] = useState<LoanApplicationData>(initialFormData)
+  const [formData, setFormData] = useState<LoanForm>(initialFormData)
   const [errors, setErrors] = useState<ValidationErrors>({})
   const [submitSuccess, setSubmitSuccess] = useState(false)
 
   const handleInputChange = useCallback(
-    (field: keyof LoanApplicationData, value: string | number) => {
+    (field: keyof LoanForm, value: string | number) => {
       setFormData((prev) => ({ ...prev, [field]: value }))
       if (errors[field]) {
         setErrors((prev) => ({ ...prev, [field]: undefined }))
@@ -105,7 +105,7 @@ export function useLoanApp() {
   }
 }
 
-export function validate(formData: LoanApplicationData): ValidationErrors {
+export function validate(formData: LoanForm): ValidationErrors {
   const errors: ValidationErrors = {
     fullName: validateFullName(formData.fullName),
     monthlyIncome: validateMonthlyIncome(formData.monthlyIncome),

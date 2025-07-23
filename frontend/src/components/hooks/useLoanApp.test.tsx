@@ -2,7 +2,7 @@ import { createLoan } from '@/lib/api/loans'
 import { LOAN_PURPOSES } from '@/lib/validation'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'
-import { LoanApplicationData, useLoanApp, validate, ValidationErrors } from './useLoanApp'
+import { LoanForm, useLoanApp, validate, ValidationErrors } from './useLoanApp'
 
 jest.mock('@/lib/api/loans', () => ({
   createLoan: jest.fn().mockResolvedValue({ eligible: true }),
@@ -17,7 +17,7 @@ describe('useLoanApp', () => {
     return result
   }
 
-  function fillForm(result: ReturnType<typeof renderLoanFormHook>, data: LoanApplicationData) {
+  function fillForm(result: ReturnType<typeof renderLoanFormHook>, data: LoanForm) {
     act(() => {
       result.current.handleInputChange('fullName', data.fullName)
       result.current.handleInputChange('monthlyIncome', data.monthlyIncome)

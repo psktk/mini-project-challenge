@@ -2,7 +2,7 @@
 
 import { formatCurrency } from '@/lib/format'
 import { LOAN_PURPOSES } from '@/lib/validation'
-import { LoanApplicationData, ValidationErrors } from './hooks/useLoanApp'
+import { LoanForm, ValidationErrors } from './hooks/useLoanApp'
 import InputEmail from './inputs/InputEmail'
 import InputNumber from './inputs/InputNumber'
 import InputTel from './inputs/InputTel'
@@ -17,10 +17,10 @@ export default function LoanAppForm({
   onInputChange,
   onSubmit,
 }: {
-  formData: LoanApplicationData
+  formData: LoanForm
   errors: ValidationErrors
   loading: boolean
-  onInputChange: (field: keyof LoanApplicationData, value: string | number) => void
+  onInputChange: (field: keyof LoanForm, value: string | number) => void
   onSubmit: (event: React.FormEvent) => void
 }) {
   return (
