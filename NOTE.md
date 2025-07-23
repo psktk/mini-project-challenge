@@ -163,7 +163,7 @@ For load testing, we are using [k6](https://k6.io/). There are a lot of options 
 - Explore more about security best practices for web applications, such as input validation, authentication, and authorization.
 - Consider implementing a more robust error handling and logging mechanism to improve debugging and troubleshooting.
 
-### Team Member 2: [Your Name]
+### Team Member 2: [Mongkolchai Boonraksatanakorn]
 
 #### Key Lessons Learned
 
