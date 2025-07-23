@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/google/uuid"
 )
 
 func (h *handler) CreateLoan(c *gin.Context) {
@@ -16,16 +15,7 @@ func (h *handler) CreateLoan(c *gin.Context) {
 		return
 	}
 
-	res := LoanResult{
-		ApplicationID: uuid.NewString(),
-		Eligible:      true,
-		Reason:        "Eligible under base rules",
-	}
-	if err := req.validate(); err != nil {
-		res.Eligible = false
-		res.Reason = err.Error()
-	}
-
+	res := req.result()
 	ts := time.Now().In(bkk)
 
 	if err := h.storage.CreateLoan(c.Request.Context(), req.toRecord(res, ts)); err != nil {

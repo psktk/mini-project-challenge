@@ -4,6 +4,8 @@ import (
 	"errors"
 	"strings"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 type LoanRequest struct {
@@ -65,6 +67,19 @@ func (l LoanRequest) validate() error {
 		return err
 	}
 	return nil
+}
+
+func (l LoanRequest) result() LoanResult {
+	res := LoanResult{
+		ApplicationID: uuid.NewString(),
+		Eligible:      true,
+		Reason:        "Eligible under base rules",
+	}
+	if err := l.validate(); err != nil {
+		res.Eligible = false
+		res.Reason = err.Error()
+	}
+	return res
 }
 
 func (l LoanRequest) toRecord(r LoanResult, t time.Time) LoanRecord {
