@@ -14,24 +14,24 @@ export default function LoanAppForm({
   formData,
   errors,
   loading,
-  handleInputChange,
-  handleSubmit,
+  onInputChange,
+  onSubmit,
 }: {
   formData: LoanApplicationData
   errors: ValidationErrors
   loading: boolean
-  handleInputChange: (field: keyof LoanApplicationData, value: string | number) => void
-  handleSubmit: (event: React.FormEvent) => void
+  onInputChange: (field: keyof LoanApplicationData, value: string | number) => void
+  onSubmit: (event: React.FormEvent) => void
 }) {
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={onSubmit} className="space-y-6">
       <InputText
         id="fullName"
         label="Full Name"
         value={formData.fullName}
         placeholder="Enter your full name"
         error={errors.fullName}
-        onChange={(value: string) => handleInputChange('fullName', value)}
+        onChange={(value: string) => onInputChange('fullName', value)}
         required
       />
       <InputNumber
@@ -42,7 +42,7 @@ export default function LoanAppForm({
         value={formData.monthlyIncome || ''}
         placeholder="Enter your monthly income"
         error={errors.monthlyIncome}
-        onChange={(value: number) => handleInputChange('monthlyIncome', value)}
+        onChange={(value: number) => onInputChange('monthlyIncome', value)}
         helperText={`Range: ${formatCurrency(5000)} - ${formatCurrency(5000000)}`}
         required
       />
@@ -54,7 +54,7 @@ export default function LoanAppForm({
         value={formData.loanAmount || ''}
         placeholder="Enter desired loan amount"
         error={errors.loanAmount}
-        onChange={(value: number) => handleInputChange('loanAmount', value)}
+        onChange={(value: number) => onInputChange('loanAmount', value)}
         helperText={`Range: ${formatCurrency(1000)} - ${formatCurrency(5000000)}`}
         required
       />
@@ -65,7 +65,7 @@ export default function LoanAppForm({
         options={LOAN_PURPOSES}
         placeholder="Select loan purpose"
         error={errors.loanPurpose}
-        onChange={(value: string) => handleInputChange('loanPurpose', value)}
+        onChange={(value: string) => onInputChange('loanPurpose', value)}
         required
       />
       <InputNumber
@@ -76,7 +76,7 @@ export default function LoanAppForm({
         value={formData.age || ''}
         placeholder="Enter your age"
         error={errors.age}
-        onChange={(value: number) => handleInputChange('age', value)}
+        onChange={(value: number) => onInputChange('age', value)}
         required
       />
       <InputTel
@@ -85,7 +85,7 @@ export default function LoanAppForm({
         value={formData.phoneNumber}
         placeholder="Enter your phone number (10 digits)"
         error={errors.phoneNumber}
-        onChange={(value: string) => handleInputChange('phoneNumber', value)}
+        onChange={(value: string) => onInputChange('phoneNumber', value)}
         helperText="Example: 0812345678"
         required
       />
@@ -95,7 +95,7 @@ export default function LoanAppForm({
         value={formData.email}
         placeholder="Enter your email address"
         error={errors.email}
-        onChange={(value: string) => handleInputChange('email', value)}
+        onChange={(value: string) => onInputChange('email', value)}
         required
       />
       <div className="pt-4">

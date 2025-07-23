@@ -15,8 +15,8 @@ export default function LoanAppPage() {
         formData={formData}
         errors={errors}
         loading={loading}
-        handleInputChange={handleInputChange}
-        handleSubmit={handleSubmit}
+        onInputChange={handleInputChange}
+        onSubmit={handleSubmit}
       />
       {submitSuccess && (
         <StatusMessage
