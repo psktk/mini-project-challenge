@@ -3,9 +3,12 @@
 set -euo pipefail
 
 echo "🚀 Starting ArisePreQ Loan Pre-Qualification System"
+echo ""
 
 make docker-build
-make k8s-clean
+echo ""
+
 make k8s-deploy
+echo ""
 
 echo "✅ Deployment complete. System is now running."
