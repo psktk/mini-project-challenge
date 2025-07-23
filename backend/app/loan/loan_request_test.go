@@ -18,26 +18,26 @@ func TestLoanRequest(t *testing.T) {
 		Email:         "john@example.com",
 	}
 
-	t.Run("validateRequiredFields: should return error for missing fields", func(t *testing.T) {
-		err := LoanRequest{}.validateRequiredFields()
+	t.Run("bindRequiredFields: should return error for missing fields", func(t *testing.T) {
+		err := LoanRequest{}.bindRequiredFields()
 
 		assert.NotNil(t, err)
 		assert.Equal(t, "missing required fields: fullName, monthlyIncome, loanAmount, loanPurpose, age, phoneNumber, email", err.Error())
 	})
 
-	t.Run("validateRequiredFields: should pass for all fields present", func(t *testing.T) {
-		err := validLoan.validateRequiredFields()
+	t.Run("bindRequiredFields: should pass for all fields present", func(t *testing.T) {
+		err := validLoan.bindRequiredFields()
 
 		assert.Nil(t, err)
 	})
 
-	t.Run("validateRequiredFields: should return error for some missing required fields", func(t *testing.T) {
+	t.Run("bindRequiredFields: should return error for some missing required fields", func(t *testing.T) {
 		l := validLoan
 		l.FullName = ""
 		l.LoanPurpose = ""
 		l.PhoneNumber = ""
 		l.Email = ""
-		err := l.validateRequiredFields()
+		err := l.bindRequiredFields()
 
 		assert.NotNil(t, err)
 		assert.Equal(t, "missing required fields: fullName, loanPurpose, phoneNumber, email", err.Error())

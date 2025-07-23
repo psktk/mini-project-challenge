@@ -18,7 +18,7 @@ type LoanRequest struct {
 	Email         string  `json:"email"`
 }
 
-func (l LoanRequest) validateRequiredFields() error {
+func (l LoanRequest) bindRequiredFields() error {
 	missingFields := []string{}
 
 	if l.FullName == "" {
@@ -51,7 +51,7 @@ func (l LoanRequest) validateRequiredFields() error {
 }
 
 func (l LoanRequest) bind() error {
-	if err := l.validateRequiredFields(); err != nil {
+	if err := l.bindRequiredFields(); err != nil {
 		return err
 	}
 	if err := validateFullName(l.FullName); err != nil {
