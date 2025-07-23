@@ -14,15 +14,13 @@ func (h *handler) CreateLoan(c *gin.Context) {
 		return
 	}
 
-	res := l.result()
-	ts := time.Now().In(bkk)
+	t := time.Now().In(bkk)
+	res := l.result(t)
 
-	if err := h.storage.CreateLoan(c.Request.Context(), l.toRecord(res, ts)); err != nil {
+	if err := h.storage.CreateLoan(c.Request.Context(), l.toRecord(res, t)); err != nil {
 		c.JSON(http.StatusInternalServerError, internalErr(err))
 		return
 	}
-
-	res.Timestamp = ts.Format(time.RFC3339)
 
 	c.JSON(http.StatusOK, res)
 }

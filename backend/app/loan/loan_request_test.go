@@ -95,21 +95,25 @@ func TestLoanRequest(t *testing.T) {
 	})
 
 	t.Run("result: should return LoanResult with default values", func(t *testing.T) {
-		res := validLoan.result()
+		ts := time.Now()
+		res := validLoan.result(ts)
 
 		assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
 		assert.Equal(t, true, res.Eligible)
 		assert.Equal(t, "Eligible under base rules", res.Reason)
+		assert.Equal(t, ts.Format(time.RFC3339), res.Timestamp)
 	})
 
 	t.Run("result: should return LoanResult with error if validation fails", func(t *testing.T) {
+		ts := time.Now()
 		l := validLoan
 		l.MonthlyIncome = 9999.99 // Invalid income
-		res := l.result()
+		res := l.result(ts)
 
 		assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
 		assert.Equal(t, false, res.Eligible)
 		assert.Equal(t, "Monthly income is insufficient", res.Reason)
+		assert.Equal(t, ts.Format(time.RFC3339), res.Timestamp)
 	})
 
 	t.Run("toRecord: should return LoanRecord with correct values", func(t *testing.T) {

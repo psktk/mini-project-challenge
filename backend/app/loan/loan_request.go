@@ -69,11 +69,12 @@ func (l LoanRequest) validate() error {
 	return nil
 }
 
-func (l LoanRequest) result() LoanResult {
+func (l LoanRequest) result(t time.Time) LoanResult {
 	res := LoanResult{
 		ApplicationID: uuid.NewString(),
 		Eligible:      true,
 		Reason:        "Eligible under base rules",
+		Timestamp:     t.Format(time.RFC3339),
 	}
 	if err := l.validate(); err != nil {
 		res.Eligible = false
