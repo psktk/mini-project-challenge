@@ -2,9 +2,105 @@
 
 ## System NOTE
 
-- The system is designed to handle loan pre-qualification requests.
-- It consists of a backend service (Go) and a frontend service (Next.js).
-- PostgreSQL is used as the database.
+### ℹ️ System Overview
+
+This system is a loan pre-qualification system that allows users to check their eligibility for a loan based on their financial information. It provides a user-friendly interface for submitting loan applications and receiving feedback on their eligibility status.
+
+### 📦 System Components
+
+- **Backend Service**: Implemented in Go, it provides REST APIs for the frontend service to interact with. It uses the Gin framework for handling HTTP requests.
+- **Frontend Service**: Built with Next.js and React, it provides a user-friendly interface for submitting loan applications and receiving feedback on eligibility status. It communicates with the backend service to submit loan applications and retrieve eligibility status.
+- **Database Service**: Uses PostgreSQL to store user data and loan application information. It is containerized using Docker and orchestrated using Kubernetes.
+- **Docker**: Used for containerization of the services, allowing them to run in isolated environments.
+- **Kubernetes**: Used for orchestration of the services in a local development environment using Colima. It manages the deployment, scaling, and operation of the containerized services.
+- **End-to-End (E2E) Testing**: Implemented using Playwright, it ensures that the system works as expected from the user's perspective. It tests the entire flow of submitting a loan application and receiving feedback on eligibility status.
+- **Load Testing**: Implemented using k6, it tests the system's performance under load. It simulates multiple users submitting loan applications simultaneously to ensure the system can handle high traffic.
+
+### ▶️ How to Run the System?
+
+#### 1. Make sure you have Colima installed.
+
+If you don't have it, you can install it using Homebrew:
+
+```bash
+brew install colima
+```
+
+#### 2. Start Colima with Kubernetes:
+
+Run the following command:
+
+```bash
+make colima-start
+```
+
+It will start Colima with Kubernetes with 4 CPU cores, 8 GB of memory, and 60 GB of disk space.
+
+#### 3. Run the system
+
+If you want to run locally, you can use the following command:
+
+```bash
+make start-local
+```
+
+If you want to run in Kubernetes, you can use the following command:
+
+```bash
+make start
+```
+
+It will build docker images for the backend service, frontend service, and database service, and then deploy them to Kubernetes in the following order:
+
+- Database service
+- Backend service
+- Frontend service
+
+However, if you **already have the images built**, you can skip the build step by running:
+
+```bash
+make k8s-deploy
+```
+
+It will delete the existing deployments and create new ones with the existing images.
+
+### ⏹️ How to shutdown the system?
+
+If you started the system locally, you can simply press `Ctrl+C` in the active terminal to stop the services. However, if you are in another terminal or pressing `Ctrl+C` doesn't work, you can use the following command:
+
+```bash
+make stop-local
+```
+
+It will **kill** the ports on which the backend and frontend services are running (backend: `30090`, frontend: `30080`).
+
+If you started the system in Kubernetes, you can use the following command:
+
+```bash
+make k8s-clean
+```
+
+All the services will be deleted from Kubernetes in the following order:
+
+- Frontend service
+- Backend service
+- Database service
+
+### 🧪 How to test the system?
+
+For end-to-end (E2E) testing, we are using [Playwright](https://playwright.dev/). Make sure you have setup the `e2e` folder as described in the `e2e/README.md` file. Then you can run the tests using the following command:
+
+```bash
+make e2e
+```
+
+Or you can run all tests including unit tests and E2E tests using the following command:
+
+```bash
+make test
+```
+
+For load testing, we are using [k6](https://k6.io/). There are a lot of options available, even you can create your own scripts. You can read more about it in the `Makefile`.
 
 ## AI Tools that I use
 
