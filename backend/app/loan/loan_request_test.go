@@ -98,7 +98,7 @@ func TestLoanRequest(t *testing.T) {
 		t.Run("should return ApplicationID in UUID format", func(t *testing.T) {
 			ts := time.Now()
 			res := validLoan.result(ts)
-			assert.Regexp(t, "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-4[a-fA-F0-9]{3}-[89abAB][a-fA-F0-9]{3}-[a-fA-F0-9]{12}$", res.ApplicationID)
+			assert.Regexp(t, uuidrx, res.ApplicationID)
 		})
 
 		t.Run("should return Timestamp in RFC3339 format", func(t *testing.T) {
