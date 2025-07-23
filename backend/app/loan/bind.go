@@ -4,7 +4,15 @@ import (
 	"errors"
 	"regexp"
 	"slices"
+	"unicode/utf8"
 )
+
+func bindFullName(name string) error {
+	if len := utf8.RuneCountInString(name); len < 2 || len > 255 {
+		return errors.New("Full name must be between 2 and 255 characters")
+	}
+	return nil
+}
 
 func bindMonthlyIncome(income float64) error {
 	if income < 5000 || income > 5000000 {

@@ -1,16 +1,6 @@
 package loan
 
-import (
-	"errors"
-	"unicode/utf8"
-)
-
-func validateFullName(name string) error {
-	if len := utf8.RuneCountInString(name); len < 2 || len > 255 {
-		return errors.New("Full name must be between 2 and 255 characters")
-	}
-	return nil
-}
+import "errors"
 
 func validateMonthlyIncome(income float64) error {
 	if income < 10000.0 {

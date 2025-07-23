@@ -54,7 +54,7 @@ func (l LoanRequest) bind() error {
 	if err := l.bindRequiredFields(); err != nil {
 		return err
 	}
-	if err := validateFullName(l.FullName); err != nil {
+	if err := bindFullName(l.FullName); err != nil {
 		return err
 	}
 	if err := bindMonthlyIncome(l.MonthlyIncome); err != nil {

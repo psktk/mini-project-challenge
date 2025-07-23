@@ -1,10 +1,46 @@
 package loan
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
+
+func TestBindFullName(t *testing.T) {
+	testCases := []struct {
+		fullName string
+		errMsg   string
+	}{
+		{
+			fullName: "A B",
+			errMsg:   "",
+		},
+		{
+			fullName: strings.Repeat("A", 255),
+			errMsg:   "",
+		},
+		{
+			fullName: "A",
+			errMsg:   "Full name must be between 2 and 255 characters",
+		},
+		{
+			fullName: strings.Repeat("A", 256),
+			errMsg:   "Full name must be between 2 and 255 characters",
+		},
+	}
+
+	for _, tc := range testCases {
+		err := bindFullName(tc.fullName)
+
+		if tc.errMsg == "" {
+			assert.NoError(t, err)
+		} else {
+			assert.Error(t, err)
+			assert.Equal(t, tc.errMsg, err.Error())
+		}
+	}
+}
 
 func TestBindMonthlyIncome(t *testing.T) {
 	testCases := []struct {
