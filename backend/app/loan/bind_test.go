@@ -26,3 +26,24 @@ func TestBindMonthlyIncome(t *testing.T) {
 		}
 	}
 }
+
+func TestBindLoanAmount(t *testing.T) {
+	testCases := []struct {
+		amount float64
+		errMsg string
+	}{
+		{999, "Loan amount must be between 1,000 and 5,000,000"},
+		{1000, ""},
+		{5000000, ""},
+		{5000001, "Loan amount must be between 1,000 and 5,000,000"},
+	}
+
+	for _, tc := range testCases {
+		err := bindLoanAmount(tc.amount)
+		if tc.errMsg == "" {
+			assert.Nil(t, err)
+		} else {
+			assert.EqualError(t, err, tc.errMsg)
+		}
+	}
+}
