@@ -54,7 +54,7 @@ spec:
             httpGet:
               path: /health
               port: 30090
-            initialDelaySeconds: 10
+            initialDelaySeconds: 5
             periodSeconds: 30
           readinessProbe:
             httpGet:
