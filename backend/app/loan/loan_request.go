@@ -63,6 +63,9 @@ func (l LoanRequest) bind() error {
 	if err := bindLoanAmount(l.LoanAmount); err != nil {
 		return err
 	}
+	if err := bindLoanPurpose(l.LoanPurpose); err != nil {
+		return err
+	}
 	return nil
 }
 

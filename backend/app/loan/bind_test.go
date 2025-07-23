@@ -47,3 +47,26 @@ func TestBindLoanAmount(t *testing.T) {
 		}
 	}
 }
+
+func TestBindLoanPurpose(t *testing.T) {
+	testCases := []struct {
+		purpose string
+		errMsg  string
+	}{
+		{"education", ""},
+		{"home", ""},
+		{"car", ""},
+		{"business", ""},
+		{"personal", ""},
+		{"vacation", "Loan purpose must be one of: education, home, car, business, personal"},
+	}
+
+	for _, tc := range testCases {
+		err := bindLoanPurpose(tc.purpose)
+		if tc.errMsg == "" {
+			assert.Nil(t, err)
+		} else {
+			assert.EqualError(t, err, tc.errMsg)
+		}
+	}
+}

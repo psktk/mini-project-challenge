@@ -76,6 +76,14 @@ func TestLoanRequest(t *testing.T) {
 			assert.EqualError(t, err, "Loan amount must be between 1,000 and 5,000,000")
 		})
 
+		t.Run("should return error for unsupported loan purpose", func(t *testing.T) {
+			l := validLoan
+			l.LoanPurpose = "vacation" // Unsupported purpose
+			err := l.bind()
+			assert.NotNil(t, err)
+			assert.EqualError(t, err, "Loan purpose must be one of: education, home, car, business, personal")
+		})
+
 		t.Run("should return nil for valid request", func(t *testing.T) {
 			err := validLoan.bind()
 			assert.Nil(t, err)
