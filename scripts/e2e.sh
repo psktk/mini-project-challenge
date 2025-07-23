@@ -2,6 +2,8 @@
 
 set -e
 
+echo "🧪 Running e2e tests..."
+
 make stop-local
 
 echo ""

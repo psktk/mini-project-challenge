@@ -135,7 +135,7 @@ bed-test-cov:
 # Run backend tests
 .PHONY: bed-test
 bed-test:
-	@echo "Running backend tests..."
+	@echo "🧪 Running backend tests..."
 	@cd backend && go test -v ./...
 
 
@@ -148,7 +148,7 @@ fed-test-cov:
 # Run frontend tests
 .PHONY: fed-test
 fed-test:
-	@echo "Running frontend tests..."
+	@echo "🧪 Running frontend tests..."
 	@cd frontend && npm run test -- --passWithNoTests --watchAll=false
 
 # Run e2e
@@ -159,13 +159,12 @@ e2e:
 # Run all tests (backend, frontend, then e2e)
 .PHONY: test
 test:
-	@echo "Running all tests..."
-	@echo "🧪 Running backend tests..."
 	@$(MAKE) bed-test
-	@echo "🧪 Running frontend tests..."
+	echo ""
 	@$(MAKE) fed-test
-	@echo "🧪 Running e2e tests..."
+	echo ""
 	@$(MAKE) e2e
+	@echo ""
 	@echo "✅ All tests completed!"
 
 
