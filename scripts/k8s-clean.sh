@@ -6,8 +6,7 @@ echo "🧹 Cleaning Kubernetes resources..."
 
 function delete_resource() {
     local file=$1
-    echo "Deleting $file..."
-    kubectl delete -f $file --ignore-not-found=true
+    kubectl delete -f $file --ignore-not-found=true >/dev/null
 }
 
 cd deploy
@@ -28,3 +27,5 @@ delete_resource database-service.yaml
 delete_resource database-configmap.yaml
 delete_resource database-pvc.yaml
 delete_resource database-secrets.yaml
+
+echo "✅ Kubernetes resources cleaned up!"
